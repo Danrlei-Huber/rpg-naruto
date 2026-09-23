@@ -160,4 +160,17 @@ montarAbas(document.getElementById('abas'), SECOES, {
   aoTrocar(id) { abaAtual = id; renderizar(); },
 });
 
+function renderizarTudo() {
+  const raizes = SECOES.filter((s) => s.id !== 'referencia').map((secao) => {
+    const raiz = document.createElement('div');
+    raiz.className = 'secao-raiz';
+    raiz.innerHTML = `<h2 class="impressao__titulo">${secao.titulo}</h2>${secao.render(ficha, dados)}`;
+    hidratar(raiz, ficha);
+    return raiz;
+  });
+  main.replaceChildren(...raizes);
+}
+
+window.addEventListener('beforeprint', renderizarTudo);
+window.addEventListener('afterprint', renderizar);
 window.addEventListener('beforeunload', () => { if (temporizador) salvarAgora(); });

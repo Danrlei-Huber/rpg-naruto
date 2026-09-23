@@ -1,1 +1,15 @@
-/* impressão: preenchido na Task 17 */
+@page { margin: 12mm; }
+body { background: #fff; color: #000; font-size: 11pt; }
+.cabecalho__fichas, .abas, .aviso, button, .ajuda, dialog { display: none !important; }
+.cabecalho { border: none; padding: 0 0 8pt; background: none; }
+.conteudo { max-width: none; padding: 0; }
+.impressao__titulo { font-size: 14pt; margin: 14pt 0 6pt; border-bottom: 2px solid #000; }
+.secao-raiz { break-inside: avoid; }
+.cartao { border: 1px solid #999; box-shadow: none; background: none; break-inside: avoid; }
+input, select, textarea { border: none; border-bottom: 1px solid #999; background: none; border-radius: 0; padding: 2pt 0; }
+textarea { min-height: 0; }
+.barra { border: 1px solid #000; }
+.barra__preenchido { background: #000 !important; }
+.estado:not(:has(input:checked)) { display: none; }
+.estado input { display: none; }
+.grade--2 { grid-template-columns: 1fr 1fr; }
