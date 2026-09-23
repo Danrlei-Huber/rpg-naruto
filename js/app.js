@@ -1,4 +1,6 @@
-import { criarRepositorio, criarStorageEmMemoria } from './core/storage.js';
+import { criarRepositorio, criarStorageEmMemoria, exportarJSON, importarJSON, nomeDoArquivo, duplicarFicha } from './core/storage.js';
+import { novaFicha } from './core/schema.js';
+import { escapar } from './ui/html.js';
 import { dados } from './data/index.js';
 import { hidratar, ligarEntradas } from './ui/bind.js';
 import { montarAbas } from './ui/tabs.js';
@@ -38,6 +40,7 @@ let abaAtual = SECOES[0].id;
 let temporizador = null;
 
 const main = document.getElementById('conteudo');
+const seletor = document.getElementById('seletor-ficha');
 
 function salvarAgora() {
   clearTimeout(temporizador);
@@ -63,8 +66,9 @@ function renderizar() {
   main.replaceChildren(raiz);
 }
 
-function aoMudarCampo() {
+function aoMudarCampo(caminho) {
   salvar();
+  if (caminho === 'nome') atualizarSeletor();
 }
 
 const ctx = {
@@ -75,6 +79,81 @@ const ctx = {
   rerender: renderizar,
   abrirDialogo, confirmar, avisar,
 };
+
+function rotuloFicha(f) {
+  return f.nome?.trim() || 'Sem nome';
+}
+
+function atualizarSeletor() {
+  // A ficha ativa vem da memória: o nome digitado ainda pode não ter sido salvo (debounce).
+  seletor.innerHTML = repo.listar()
+    .map((f) => (f.id === ficha.id ? ficha : f))
+    .map((f) => `<option value="${escapar(f.id)}"${f.id === ficha.id ? ' selected' : ''}>${escapar(rotuloFicha(f))}</option>`)
+    .join('');
+}
+
+function trocarPara(id) {
+  if (temporizador) salvarAgora();
+  const carregada = repo.carregar(id);
+  if (!carregada) return;
+  ficha = carregada;
+  repo.definirAtiva(ficha.id);
+  atualizarSeletor();
+  renderizar();
+}
+
+seletor.addEventListener('change', () => trocarPara(seletor.value));
+
+document.getElementById('btn-nova-ficha').addEventListener('click', () => {
+  if (temporizador) salvarAgora();
+  const nova = repo.salvar(novaFicha());
+  trocarPara(nova.id);
+  document.getElementById('nome')?.focus();
+});
+
+document.getElementById('btn-duplicar-ficha').addEventListener('click', () => {
+  salvarAgora();
+  const copia = repo.salvar(duplicarFicha(ficha));
+  trocarPara(copia.id);
+});
+
+document.getElementById('btn-excluir-ficha').addEventListener('click', async () => {
+  const ok = await confirmar(`Excluir a ficha "${rotuloFicha(ficha)}"? Isso não pode ser desfeito.`,
+    { titulo: 'Excluir ficha', rotuloOk: 'Excluir', perigo: true });
+  if (!ok) return;
+  clearTimeout(temporizador); temporizador = null;
+  repo.excluir(ficha.id);
+  ficha = repo.garantirUmaFicha();
+  atualizarSeletor();
+  renderizar();
+});
+
+document.getElementById('btn-exportar').addEventListener('click', () => {
+  salvarAgora();
+  const blob = new Blob([exportarJSON(ficha)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), { href: url, download: nomeDoArquivo(ficha) });
+  document.body.append(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+
+const inputImportar = document.getElementById('input-importar');
+document.getElementById('btn-importar').addEventListener('click', () => { inputImportar.value = ''; inputImportar.click(); });
+inputImportar.addEventListener('change', async () => {
+  const arquivo = inputImportar.files?.[0];
+  if (!arquivo) return;
+  try {
+    const importada = importarJSON(await arquivo.text());
+    if (repo.carregar(importada.id)) importada.id = novaFicha().id;
+    repo.salvar(importada);
+    trocarPara(importada.id);
+    await avisar('Ficha importada', `"${rotuloFicha(importada)}" foi adicionada e está ativa.`);
+  } catch (erro) {
+    await avisar('Não foi possível importar', erro.message);
+  }
+});
+
+atualizarSeletor();
 
 montarAbas(document.getElementById('abas'), SECOES, {
   storage,

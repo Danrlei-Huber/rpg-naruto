@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CHAVE_FICHAS, CHAVE_ATIVA, criarStorageEmMemoria, criarRepositorio, exportarJSON, importarJSON,
+  nomeDoArquivo, duplicarFicha,
 } from '../../js/core/storage.js';
 import { novaFicha } from '../../js/core/schema.js';
 
@@ -103,4 +104,21 @@ test('storage em memória se comporta como localStorage', () => {
   assert.equal(s.getItem('x'), '1');
   s.removeItem('x');
   assert.equal(s.getItem('x'), null);
+});
+
+test('nomeDoArquivo gera slug seguro', () => {
+  assert.equal(nomeDoArquivo(novaFicha({ nome: 'Kaito Ōtsuki da Névoa!' })), 'ficha-kaito-otsuki-da-nevoa.json');
+  assert.equal(nomeDoArquivo(novaFicha({ nome: '' })), 'ficha-sem-nome.json');
+  assert.equal(nomeDoArquivo(novaFicha({ nome: '   ' })), 'ficha-sem-nome.json');
+});
+
+test('duplicarFicha copia tudo com id novo e sufixo no nome', () => {
+  const a = novaFicha({ nome: 'Rin' });
+  a.tecnicas.push({ id: 't_1', nome: 'X' });
+  const b = duplicarFicha(a);
+  assert.notEqual(b.id, a.id);
+  assert.equal(b.nome, 'Rin (cópia)');
+  assert.deepEqual(b.tecnicas, a.tecnicas);
+  b.tecnicas[0].nome = 'Y';
+  assert.equal(a.tecnicas[0].nome, 'X');
 });

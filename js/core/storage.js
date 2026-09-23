@@ -1,4 +1,4 @@
-import { novaFicha, validar, migrar } from './schema.js';
+import { novaFicha, validar, migrar, gerarId } from './schema.js';
 
 export const CHAVE_FICHAS = 'naruto-rpg:fichas';
 export const CHAVE_ATIVA = 'naruto-rpg:ativa';
@@ -83,4 +83,21 @@ export function importarJSON(texto) {
   const v = validar(obj);
   if (!v.ok) throw new Error(v.erro);
   return migrar(obj);
+}
+
+export function nomeDoArquivo(ficha) {
+  const slug = String(ficha.nome ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return `ficha-${slug || 'sem-nome'}.json`;
+}
+
+export function duplicarFicha(ficha) {
+  const copia = structuredClone(ficha);
+  const agora = new Date().toISOString();
+  copia.id = gerarId('f');
+  copia.nome = `${ficha.nome} (cópia)`.trim();
+  copia.criadoEm = agora;
+  copia.atualizadoEm = agora;
+  return copia;
 }
