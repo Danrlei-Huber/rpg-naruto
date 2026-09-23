@@ -7,8 +7,9 @@ import * as secaoFicha from './ui/secoes/ficha.js';
 import * as secaoPerfil from './ui/secoes/perfil.js';
 import * as secaoInventario from './ui/secoes/inventario.js';
 import * as secaoProgresso from './ui/secoes/progresso.js';
+import * as secaoTecnicas from './ui/secoes/tecnicas.js';
 
-const SECOES = [secaoFicha, secaoPerfil, secaoInventario, secaoProgresso];
+const SECOES = [secaoFicha, secaoPerfil, secaoInventario, secaoProgresso, secaoTecnicas];
 
 function mostrarAviso(texto) {
   const el = document.getElementById('aviso');
