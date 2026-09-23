@@ -2,6 +2,12 @@ export const SCHEMA_VERSAO = 1;
 export const ATRIBUTOS = ['ninjutsu', 'taijutsu', 'genjutsu', 'selamentos', 'destreza', 'percepcao', 'vigor'];
 export const RECURSOS = ['vida', 'chakra', 'estamina'];
 export const TIPOS_TECNICA = ['ninjutsu', 'taijutsu', 'genjutsu', 'arma'];
+export const ROTULOS_ATRIBUTO = {
+  ninjutsu: 'Ninjutsu', taijutsu: 'Taijutsu', genjutsu: 'Genjutsu', selamentos: 'Selamentos',
+  destreza: 'Destreza', percepcao: 'Percepção', vigor: 'Vigor',
+};
+export const ROTULOS_RECURSO = { vida: 'Vida', chakra: 'Chakra', estamina: 'Estamina' };
+export const ROTULOS_TIPO_TECNICA = { ninjutsu: 'Ninjutsu', taijutsu: 'Taijutsu', genjutsu: 'Genjutsu', arma: 'Arma' };
 
 export function gerarId(prefixo = 'f') {
   const aleatorio = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);

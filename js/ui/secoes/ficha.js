@@ -1,0 +1,145 @@
+import { ATRIBUTOS, RECURSOS, ROTULOS_ATRIBUTO, ROTULOS_RECURSO } from '../../core/schema.js';
+import { aplicarClasse, limitar, normalizarRecursos } from '../../core/rules.js';
+import { rolarTeste } from '../../core/dice.js';
+import { escapar, opcoes } from '../html.js';
+
+export const id = 'ficha';
+export const titulo = 'Ficha';
+
+function porcentagem(rec) {
+  if (!rec.max) return 0;
+  return Math.round(limitar(rec.atual / rec.max, 0, 1) * 100);
+}
+
+export function render(ficha, dados) {
+  const atributos = ATRIBUTOS.map((a) => `
+    <div class="atributo">
+      <label class="atributo__nome" for="atr-${a}">${ROTULOS_ATRIBUTO[a]}</label>
+      <input id="atr-${a}" type="number" data-bind="atributos.${a}" min="0" max="20">
+      <span class="atributo__max">/20</span>
+      <button type="button" class="icone" title="Rolar d20 de ${ROTULOS_ATRIBUTO[a]}" aria-label="Rolar ${ROTULOS_ATRIBUTO[a]}"
+        data-acao="rolar" data-atributo="${a}">🎲</button>
+    </div>`).join('');
+
+  const recursos = RECURSOS.map((r) => `
+    <div class="recurso">
+      <div class="recurso__topo"><span class="recurso__nome">${ROTULOS_RECURSO[r]}</span></div>
+      <div class="barra barra--${r}"><div class="barra__preenchido" data-barra="${r}" style="width:${porcentagem(ficha.recursos[r])}%"></div></div>
+      <div class="recurso__controles">
+        <button type="button" class="icone" aria-label="Diminuir ${ROTULOS_RECURSO[r]}" data-acao="rec-menos" data-recurso="${r}">−</button>
+        <input type="number" min="0" aria-label="${ROTULOS_RECURSO[r]} atual" data-bind="recursos.${r}.atual">
+        <button type="button" class="icone" aria-label="Aumentar ${ROTULOS_RECURSO[r]}" data-acao="rec-mais" data-recurso="${r}">+</button>
+        <span class="recurso__sep">/</span>
+        <input type="number" min="0" aria-label="${ROTULOS_RECURSO[r]} máximo" data-bind="recursos.${r}.max">
+      </div>
+    </div>`).join('');
+
+  const estados = dados.ESTADOS.map((e) => `
+    <label class="estado" title="${escapar(e.descricao)}">
+      <input type="checkbox" data-estado="${e.id}"${ficha.estados.includes(e.id) ? ' checked' : ''}>
+      <span>${escapar(e.nome)}<small>${escapar(e.descricao)}</small></span>
+    </label>`).join('');
+
+  return `
+  <div class="secao">
+    <section class="cartao">
+      <div class="grade">
+        <div class="campo campo--largo"><label for="nome">Nome</label><input id="nome" data-bind="nome" placeholder="Nome do ninja" value="${escapar(ficha.nome)}"></div>
+        <div class="campo"><label for="nivel">Nível</label><input id="nivel" type="number" min="1" data-bind="nivel"></div>
+        <div class="campo"><label for="classe">Classe</label>
+          <select id="classe" data-bind="classe">${opcoes(dados.CLASSES, ficha.classe, { vazio: '— sem classe —' })}</select></div>
+        <div class="campo"><label>&nbsp;</label><button type="button" data-acao="aplicar-classe">Aplicar base da classe</button></div>
+        <div class="campo"><label for="ataque">Ataque básico</label><input id="ataque" type="number" min="0" data-bind="ataqueBasico"></div>
+      </div>
+      <p class="ajuda">Teste: role 1d20 no botão 🎲; sucesso se o resultado for menor ou igual ao atributo.</p>
+    </section>
+    <div class="grade--2 grade">
+      <section class="cartao"><h2>Atributos</h2>${atributos}</section>
+      <section class="cartao"><h2>Recursos</h2>${recursos}</section>
+    </div>
+    <section class="cartao"><h2>Estado</h2><div class="estados">${estados}</div></section>
+  </div>`;
+}
+
+export function montar(root, ctx) {
+  root.addEventListener('click', async (e) => {
+    const botao = e.target.closest('[data-acao]');
+    if (!botao) return;
+    const ficha = ctx.obterFicha();
+
+    if (botao.dataset.acao === 'rolar') {
+      const a = botao.dataset.atributo;
+      const r = rolarTeste({ atributo: a, valorAtributo: ficha.atributos[a], estados: ficha.estados });
+      const linhas = [
+        r.dados.length > 1 ? `Dados: ${r.dados.join(' e ')} (${r.dado}) → ${r.dadoEscolhido}` : `Dado: ${r.dadoEscolhido}`,
+        r.modificador ? `Penalidade de estado: +${r.modificador} (${r.estadosAplicados.join(', ')})` : null,
+        `Alvo: ≤ ${r.valorAtributo}`,
+      ].filter(Boolean);
+      await ctx.abrirDialogo({
+        titulo: `Teste de ${ROTULOS_ATRIBUTO[a]}`,
+        corpoHTML: `<div class="rolagem">
+          <div class="rolagem__resultado ${r.sucesso ? 'sucesso' : 'falha'}">${r.resultado}</div>
+          <p><strong>${r.sucesso ? 'Sucesso' : 'Falha'}</strong></p>
+          <p class="rolagem__detalhe">${linhas.map(escapar).join('<br>')}</p>
+        </div>`,
+      });
+      return;
+    }
+
+    if (botao.dataset.acao === 'rec-menos' || botao.dataset.acao === 'rec-mais') {
+      const r = botao.dataset.recurso;
+      const delta = botao.dataset.acao === 'rec-mais' ? 1 : -1;
+      ficha.recursos[r].atual = limitar(ficha.recursos[r].atual + delta, 0, ficha.recursos[r].max);
+      ctx.salvar();
+      atualizarRecurso(root, ficha, r);
+      return;
+    }
+
+    if (botao.dataset.acao === 'aplicar-classe') {
+      if (!ficha.classe) { await ctx.avisar('Classe', 'Escolha uma classe antes de aplicar a base.'); return; }
+      const ok = await ctx.confirmar(
+        'Isso substitui os atributos, recursos e ataque básico pelos valores iniciais da classe. Continuar?',
+        { titulo: 'Aplicar base da classe', rotuloOk: 'Aplicar' },
+      );
+      if (ok) ctx.substituirFicha(aplicarClasse(ficha, ficha.classe));
+    }
+  });
+
+  root.addEventListener('change', (e) => {
+    const cb = e.target.closest('[data-estado]');
+    if (!cb) return;
+    const ficha = ctx.obterFicha();
+    const idEstado = cb.dataset.estado;
+    ficha.estados = cb.checked
+      ? [...new Set([...ficha.estados, idEstado])]
+      : ficha.estados.filter((x) => x !== idEstado);
+    ctx.salvar();
+  });
+
+  root.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-bind^="recursos."]');
+    if (!el) return;
+    const r = el.dataset.bind.split('.')[1];
+    const ficha = ctx.obterFicha();
+    const normalizada = normalizarRecursos(ficha);
+    ficha.recursos[r] = normalizada.recursos[r];
+    atualizarRecurso(root, ficha, r, el);
+    ctx.salvar();
+  });
+
+  // Ao sair do campo, sincroniza também o campo de origem (ex.: digitou 99 no atual com máx. 5 → mostra 5).
+  root.addEventListener('change', (e) => {
+    const el = e.target.closest('[data-bind^="recursos."]');
+    if (el) atualizarRecurso(root, ctx.obterFicha(), el.dataset.bind.split('.')[1]);
+  });
+}
+
+function atualizarRecurso(root, ficha, r, origem = null) {
+  const rec = ficha.recursos[r];
+  for (const input of root.querySelectorAll(`[data-bind="recursos.${r}.atual"], [data-bind="recursos.${r}.max"]`)) {
+    if (input === origem) continue;
+    input.value = input.dataset.bind.endsWith('.max') ? rec.max : rec.atual;
+  }
+  const barra = root.querySelector(`[data-barra="${r}"]`);
+  if (barra) barra.style.width = `${porcentagem(rec)}%`;
+}

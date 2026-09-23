@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SCHEMA_VERSAO, ATRIBUTOS, RECURSOS, TIPOS_TECNICA, gerarId, novaFicha, novaTecnica, validar, migrar,
+  ROTULOS_ATRIBUTO, ROTULOS_RECURSO, ROTULOS_TIPO_TECNICA,
 } from '../../js/core/schema.js';
 
 test('novaFicha devolve o modelo padrão da versão atual', () => {
@@ -91,4 +92,11 @@ test('migrar não muta o objeto de entrada', () => {
   const entrada = { versao: 1, nome: 'A', atributos: {} };
   migrar(entrada);
   assert.deepEqual(entrada, { versao: 1, nome: 'A', atributos: {} });
+});
+
+test('rótulos cobrem todos os atributos, recursos e tipos', () => {
+  assert.deepEqual(Object.keys(ROTULOS_ATRIBUTO), ATRIBUTOS);
+  assert.equal(ROTULOS_ATRIBUTO.percepcao, 'Percepção');
+  assert.deepEqual(Object.keys(ROTULOS_RECURSO), RECURSOS);
+  assert.deepEqual(Object.keys(ROTULOS_TIPO_TECNICA), TIPOS_TECNICA);
 });

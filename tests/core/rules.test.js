@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   modificadorDeEstado, vantagemDeEstado, aplicarClasse, aplicarBonusDoCla, adicionarTecnicasDoCla, limitar,
+  normalizarRecursos,
 } from '../../js/core/rules.js';
 import { novaFicha } from '../../js/core/schema.js';
 
@@ -78,4 +79,16 @@ test('limitar', () => {
   assert.equal(limitar(25, 0, 20), 20);
   assert.equal(limitar(-1, 0, 20), 0);
   assert.equal(limitar(7, 0, 20), 7);
+});
+
+test('normalizarRecursos rebaixa atual quando max diminui e impede negativos', () => {
+  const base = novaFicha();
+  base.recursos.vida = { atual: 9, max: 4 };
+  base.recursos.chakra = { atual: -2, max: 3 };
+  base.recursos.estamina = { atual: 1, max: -5 };
+  const f = normalizarRecursos(base);
+  assert.deepEqual(f.recursos.vida, { atual: 4, max: 4 });
+  assert.deepEqual(f.recursos.chakra, { atual: 0, max: 3 });
+  assert.deepEqual(f.recursos.estamina, { atual: 0, max: 0 });
+  assert.equal(base.recursos.vida.atual, 9);
 });

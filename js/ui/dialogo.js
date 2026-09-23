@@ -7,17 +7,25 @@ function elemento() {
 export function abrirDialogo({ titulo, corpoHTML, botoes = [{ rotulo: 'Fechar', valor: 'fechar', primario: true }] }) {
   const dlg = elemento();
   dlg.innerHTML = `
-    <form method="dialog" class="dialogo">
+    <div class="dialogo">
       <h2 class="dialogo__titulo">${escapar(titulo)}</h2>
       <div class="dialogo__corpo">${corpoHTML}</div>
       <div class="dialogo__botoes">
         ${botoes.map((b) =>
-          `<button type="submit" value="${escapar(b.valor)}" class="${b.primario ? 'primario' : ''} ${b.perigo ? 'perigo' : ''}">${escapar(b.rotulo)}</button>`,
+          `<button type="button" value="${escapar(b.valor)}" class="${b.primario ? 'primario' : ''} ${b.perigo ? 'perigo' : ''}">${escapar(b.rotulo)}</button>`,
         ).join('')}
       </div>
-    </form>`;
+    </div>`;
+  // Resolve no clique do botão (síncrono) e usa "cancel"/"close" só como fallback para Esc.
+  // Não depende de <form method="dialog"> nem da entrega assíncrona do evento "close".
   return new Promise((resolver) => {
-    dlg.addEventListener('close', () => resolver(dlg.returnValue || 'cancelar'), { once: true });
+    let resolvido = false;
+    const fim = (valor) => { if (resolvido) return; resolvido = true; resolver(valor || 'cancelar'); };
+    for (const b of dlg.querySelectorAll('.dialogo__botoes button')) {
+      b.addEventListener('click', () => { dlg.close(b.value); fim(b.value); });
+    }
+    dlg.addEventListener('cancel', () => fim('cancelar'), { once: true });
+    dlg.addEventListener('close', () => fim(dlg.returnValue), { once: true });
     dlg.returnValue = '';
     dlg.showModal();
   });

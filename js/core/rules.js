@@ -61,3 +61,13 @@ export function adicionarTecnicasDoCla(ficha, claId) {
   for (const t of tecnicas) f.tecnicas.push(novaTecnica(structuredClone(t)));
   return f;
 }
+
+export function normalizarRecursos(ficha) {
+  const f = structuredClone(ficha);
+  for (const r of RECURSOS) {
+    const rec = f.recursos[r];
+    rec.max = Math.max(0, Number(rec.max) || 0);
+    rec.atual = limitar(Number(rec.atual) || 0, 0, rec.max);
+  }
+  return f;
+}
