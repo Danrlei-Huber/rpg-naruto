@@ -6,8 +6,9 @@ import { abrirDialogo, confirmar, avisar } from './ui/dialogo.js';
 import * as secaoFicha from './ui/secoes/ficha.js';
 import * as secaoPerfil from './ui/secoes/perfil.js';
 import * as secaoInventario from './ui/secoes/inventario.js';
+import * as secaoProgresso from './ui/secoes/progresso.js';
 
-const SECOES = [secaoFicha, secaoPerfil, secaoInventario];
+const SECOES = [secaoFicha, secaoPerfil, secaoInventario, secaoProgresso];
 
 function mostrarAviso(texto) {
   const el = document.getElementById('aviso');
