@@ -100,3 +100,36 @@ test('rótulos cobrem todos os atributos, recursos e tipos', () => {
   assert.deepEqual(Object.keys(ROTULOS_RECURSO), RECURSOS);
   assert.deepEqual(Object.keys(ROTULOS_TIPO_TECNICA), TIPOS_TECNICA);
 });
+
+test('migrar substitui sub-objetos de tipo errado pelo padrão em vez de lançar', () => {
+  const f = migrar({ versao: 1, nome: 'a', atributos: {}, perfil: 'x', recursos: 7, inventario: null, tecnicas: 'x', estados: 5 });
+  assert.equal(f.perfil.kekkeiGenkai, '');
+  assert.deepEqual(f.recursos.vida, { atual: 5, max: 5 });
+  assert.equal(f.inventario.costas.length, 8);
+  assert.deepEqual(f.tecnicas, []);
+  assert.deepEqual(f.estados, []);
+});
+
+test('migrar coage campos numéricos vindos como texto ou lixo', () => {
+  const f = migrar({
+    versao: 1, nome: 'a',
+    atributos: { ninjutsu: 'abc', taijutsu: '7', vigor: 99 },
+    recursos: { chakra: { atual: '3', max: '3' }, vida: { atual: 'x', max: null } },
+    nivel: '2', ataqueBasico: null, missoes: { S: '1', D: 'q' }, inventario: { ryous: '50' },
+    tecnicas: [{ nome: 'X', nivel: '3' }],
+    estados: ['quebrado', 7, null],
+  });
+  assert.equal(f.atributos.ninjutsu, 1);
+  assert.equal(f.atributos.taijutsu, 7);
+  assert.equal(f.atributos.vigor, 20);
+  assert.deepEqual(f.recursos.chakra, { atual: 3, max: 3 });
+  assert.deepEqual(f.recursos.vida, { atual: 5, max: 5 });
+  assert.equal(f.nivel, 2);
+  assert.equal(f.ataqueBasico, 1);
+  assert.equal(f.missoes.S, 1);
+  assert.equal(f.missoes.D, 0);
+  assert.equal(f.inventario.ryous, 50);
+  assert.equal(f.tecnicas[0].nivel, 3);
+  assert.equal(typeof f.tecnicas[0].id, 'string');
+  assert.deepEqual(f.estados, ['quebrado']);
+});

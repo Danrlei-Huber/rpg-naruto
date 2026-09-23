@@ -77,6 +77,8 @@ export function validar(obj) {
 function mesclarProfundo(padrao, entrada) {
   if (Array.isArray(padrao)) return Array.isArray(entrada) ? structuredClone(entrada) : structuredClone(padrao);
   if (padrao && typeof padrao === 'object') {
+    // Sub-objeto vindo com tipo errado (string, número, null, array) conta como ausente.
+    if (entrada === null || typeof entrada !== 'object' || Array.isArray(entrada)) return structuredClone(padrao);
     const saida = {};
     for (const chave of Object.keys(padrao)) {
       saida[chave] = chave in (entrada ?? {}) ? mesclarProfundo(padrao[chave], entrada[chave]) : structuredClone(padrao[chave]);
@@ -87,6 +89,42 @@ function mesclarProfundo(padrao, entrada) {
   return entrada === undefined ? padrao : entrada;
 }
 
+function numeroOu(valor, padrao) {
+  if (valor === null || valor === undefined || typeof valor === 'boolean') return padrao;
+  if (typeof valor === 'string' && valor.trim() === '') return padrao;
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : padrao;
+}
+
+function limitarNum(n, min, max) {
+  return Math.min(max, Math.max(min, n));
+}
+
+// Garante os tipos que a interface e as regras assumem (números onde há aritmética, ids como texto).
+function sanear(ficha) {
+  const padrao = fichaPadrao();
+  for (const a of ATRIBUTOS) ficha.atributos[a] = limitarNum(numeroOu(ficha.atributos[a], padrao.atributos[a]), 0, 20);
+  for (const r of RECURSOS) {
+    const rec = ficha.recursos[r];
+    rec.max = Math.max(0, numeroOu(rec.max, padrao.recursos[r].max));
+    rec.atual = limitarNum(numeroOu(rec.atual, padrao.recursos[r].atual), 0, rec.max);
+  }
+  ficha.nivel = Math.max(1, numeroOu(ficha.nivel, 1));
+  ficha.ataqueBasico = Math.max(0, numeroOu(ficha.ataqueBasico, 1));
+  for (const k of Object.keys(ficha.missoes)) ficha.missoes[k] = Math.max(0, numeroOu(ficha.missoes[k], 0));
+  ficha.inventario.ryous = Math.max(0, numeroOu(ficha.inventario.ryous, 0));
+  ficha.estados = ficha.estados.filter((e) => typeof e === 'string');
+  ficha.tecnicas = ficha.tecnicas
+    .filter((t) => t && typeof t === 'object')
+    .map((t) => {
+      const { id, ...resto } = t;
+      const sobrescrever = { ...resto, nivel: Math.max(1, numeroOu(t.nivel, 1)) };
+      if (typeof id === 'string' && id) sobrescrever.id = id;
+      return novaTecnica(sobrescrever);
+    });
+  return ficha;
+}
+
 export function migrar(obj) {
   if (obj.versao > SCHEMA_VERSAO) {
     throw new Error(`Ficha na versão ${obj.versao} não suportada (esta aplicação lê até a versão ${SCHEMA_VERSAO}).`);
@@ -94,5 +132,5 @@ export function migrar(obj) {
   // Versão 1 é a única existente; versões futuras acrescentam passos aqui (v1 → v2 → …).
   const ficha = mesclarProfundo(fichaPadrao(), obj);
   ficha.versao = SCHEMA_VERSAO;
-  return ficha;
+  return sanear(ficha);
 }

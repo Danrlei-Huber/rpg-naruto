@@ -116,21 +116,32 @@ export function montar(root, ctx) {
     ctx.salvar();
   });
 
+  // Enquanto digita: o "atual" é limitado na hora; o "máximo" só move a barra, para não rebaixar o atual
+  // no meio da digitação (ex.: digitar "12" passa por "1").
   root.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-bind^="recursos."]');
+    if (!el) return;
+    const [, r, campo] = el.dataset.bind.split('.');
+    const ficha = ctx.obterFicha();
+    if (campo === 'atual') {
+      ficha.recursos[r] = normalizarRecursos(ficha).recursos[r];
+      atualizarRecurso(root, ficha, r, el);
+    } else {
+      const barra = root.querySelector(`[data-barra="${r}"]`);
+      if (barra) barra.style.width = `${porcentagem(ficha.recursos[r])}%`;
+    }
+    ctx.salvar();
+  });
+
+  // Ao sair do campo: normaliza (atual ≤ máximo, sem negativos) e sincroniza todos os campos do recurso.
+  root.addEventListener('change', (e) => {
     const el = e.target.closest('[data-bind^="recursos."]');
     if (!el) return;
     const r = el.dataset.bind.split('.')[1];
     const ficha = ctx.obterFicha();
-    const normalizada = normalizarRecursos(ficha);
-    ficha.recursos[r] = normalizada.recursos[r];
-    atualizarRecurso(root, ficha, r, el);
+    ficha.recursos[r] = normalizarRecursos(ficha).recursos[r];
+    atualizarRecurso(root, ficha, r);
     ctx.salvar();
-  });
-
-  // Ao sair do campo, sincroniza também o campo de origem (ex.: digitou 99 no atual com máx. 5 → mostra 5).
-  root.addEventListener('change', (e) => {
-    const el = e.target.closest('[data-bind^="recursos."]');
-    if (el) atualizarRecurso(root, ctx.obterFicha(), el.dataset.bind.split('.')[1]);
   });
 }
 

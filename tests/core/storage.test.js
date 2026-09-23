@@ -122,3 +122,8 @@ test('duplicarFicha copia tudo com id novo e sufixo no nome', () => {
   b.tecnicas[0].nome = 'Y';
   assert.equal(a.tecnicas[0].nome, 'X');
 });
+
+test('importarJSON não vaza erro técnico: sub-objeto de tipo errado é aceito com padrão', () => {
+  const f = importarJSON('{"versao":1,"nome":"a","atributos":{},"perfil":"x"}');
+  assert.equal(f.perfil.cla, '');
+});

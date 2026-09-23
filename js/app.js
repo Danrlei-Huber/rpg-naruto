@@ -42,10 +42,27 @@ let temporizador = null;
 const main = document.getElementById('conteudo');
 const seletor = document.getElementById('seletor-ficha');
 
+let avisouFalhaDeGravacao = false;
+
+// Executa uma operação de gravação; se o armazenamento falhar (cota cheia, bloqueado),
+// avisa uma vez e segue em memória em vez de deixar a exceção escapar.
+function comAvisoDeGravacao(operacao) {
+  try {
+    return operacao();
+  } catch (erro) {
+    console.error(erro);
+    if (!avisouFalhaDeGravacao) {
+      avisouFalhaDeGravacao = true;
+      mostrarAviso('Não foi possível salvar no navegador (armazenamento cheio ou bloqueado). As alterações desta sessão podem ser perdidas — use Exportar para guardar a ficha.');
+    }
+    return null;
+  }
+}
+
 function salvarAgora() {
   clearTimeout(temporizador);
   temporizador = null;
-  repo.salvar(ficha);
+  comAvisoDeGravacao(() => repo.salvar(ficha));
 }
 
 function salvar() {
@@ -106,15 +123,15 @@ seletor.addEventListener('change', () => trocarPara(seletor.value));
 
 document.getElementById('btn-nova-ficha').addEventListener('click', () => {
   if (temporizador) salvarAgora();
-  const nova = repo.salvar(novaFicha());
-  trocarPara(nova.id);
+  const nova = comAvisoDeGravacao(() => repo.salvar(novaFicha()));
+  if (nova) trocarPara(nova.id);
   document.getElementById('nome')?.focus();
 });
 
 document.getElementById('btn-duplicar-ficha').addEventListener('click', () => {
   salvarAgora();
-  const copia = repo.salvar(duplicarFicha(ficha));
-  trocarPara(copia.id);
+  const copia = comAvisoDeGravacao(() => repo.salvar(duplicarFicha(ficha)));
+  if (copia) trocarPara(copia.id);
 });
 
 document.getElementById('btn-excluir-ficha').addEventListener('click', async () => {
@@ -122,8 +139,7 @@ document.getElementById('btn-excluir-ficha').addEventListener('click', async () 
     { titulo: 'Excluir ficha', rotuloOk: 'Excluir', perigo: true });
   if (!ok) return;
   clearTimeout(temporizador); temporizador = null;
-  repo.excluir(ficha.id);
-  ficha = repo.garantirUmaFicha();
+  comAvisoDeGravacao(() => { repo.excluir(ficha.id); ficha = repo.garantirUmaFicha(); });
   atualizarSeletor();
   renderizar();
 });
