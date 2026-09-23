@@ -4,8 +4,9 @@ import { hidratar, ligarEntradas } from './ui/bind.js';
 import { montarAbas } from './ui/tabs.js';
 import { abrirDialogo, confirmar, avisar } from './ui/dialogo.js';
 import * as secaoFicha from './ui/secoes/ficha.js';
+import * as secaoPerfil from './ui/secoes/perfil.js';
 
-const SECOES = [secaoFicha];
+const SECOES = [secaoFicha, secaoPerfil];
 
 function mostrarAviso(texto) {
   const el = document.getElementById('aviso');
