@@ -1,0 +1,98 @@
+COMO JOGAR O RPG?
+PARA JOGAR O RPG DE NARUTO:
+Durante a jogatina serão usados os atributos, supondo que você tenha ninjutsu 10 e você role o dado d20, se cair 10 ou menos, você passou no teste para poder soltar seu jutsu. Se for um combate, o seu adversário terá que rolar um d20 também, se ele tirar um número menor que o seu, ele desvia usando o atributo de ninjutsu. Isso funciona para todas as outras rolagens da sessão. O Chakra, Vida e Estamina funcionam de forma diferente. A vida é gasta quando você é atacado, a Estamina é gasta quando você faz movimentos especiais de taijutsu, e o Chakra é gasto toda vez que você faz jutsus ou genjutsus. O jutsu e o genjutsu, toda vez que você usa tem um gasto de chakra, assim como o movimento de taijutsu tem um gasto de estamina. Para dar o dano, a habilidade tem seu dano próprio e cada classe tem seu limitador para balanceamento do jogo. Aviso: quando acaba a estamina e o chakra a luta procede com taijutsu simples sem movimentos especiais, então, o dano de um ataque simples de taijutsu é definido pelo seu ataque básico na ficha.
+
+CRIANDO NINJUTSUS:
+O ninjutsu tem o custo de chakra, o dano dele e o nome da habilidade, além do que ela se propõe a fazer.
+Um exemplo disso, na hora de você criar sua habilidade e for pedir autorização para o mestre da sessão:
+NOME DO MOVIMENTO: Jutsu Bomba do Dragão de Água
+CUSTO: 10 de Chakra
+DANO: 20
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: B
+EXIGÊNCIAS: Suiton.
+AO USAR: Após usar os selos de mão e criar o jutsu, um dragão de água enorme aparece no campo de batalha e é lançado contra o alvo, causando dano imenso e espalhando água pelo cenário.
+
+
+
+
+
+
+
+
+CRIANDO TAIJUTSUS:
+O mesmo se aplica ao criar taijutsus.
+NOME DO MOVIMENTO: Tigre Diurno
+CUSTO: 10 de Estamina
+DANO: 40
+NÍVEL DO TAIJUTSU: 1
+RANK DO TAIJUTSU: A
+EXIGÊNCIAS: Abrir o sétimo portão do taijutsu.
+AO USAR: Ao abrir o sétimo portão e usar sua força e taijutsu, o usuário com a força e pressão do vento acaba criando uma fera que vai em direção ao alvo causando dano massivo e destruindo tudo ao custo do dano causado em seu próprio corpo por abrir o sétimo portão.
+
+GENJUTSUS:
+NOME DO MOVIMENTO: Genjutsu Básico
+CUSTO: 1 de Chakra
+DANO: 0
+NÍVEL DO GENJUTSU: 1
+RANK DO GENJUTSU: C
+EXIGÊNCIAS: Conhecer Genjutsus.
+AO USAR: Ao usar esse genjutsu, o usuário prende o alvo em uma distração mental que faz o mesmo não entender a ilusão onde está, isso faz o alvo perder 1 de estamina por turno.
+
+
+
+
+
+
+
+
+
+
+
+USO DE ARMAS:
+Armas podem ser apoiadas com ninjutsu, genjutsu e taijutsu, assim, fazendo o item causar mais dano, porém, será necessário usar a perícia 2 vezes durante o combate com a arma, isso aumenta o dano, porém, se tiver azar, você automaticamente erra o ataque.
+Exemplo de criação de armas:
+NOME DA ARMA: Garra
+CUSTO PARA PRODUÇÃO: 5 Barras de Ferro
+DANO: 6
+NÍVEL DA ARMA: 1
+RANK DA ARMA: C
+EXIGÊNCIAS PARA USO: Ser chunin.
+AO USAR: As garras ao acertarem um oponente causam 6 de dano somado ao ataque comum do oponente (ex: Ataque básico + dano da arma).
+
+Ao atacar com armas usando ninjutsu as rolagens serão: 1d20 de taijutsu e 1d20 de ninjutsu, assim, o dano é definido pelo seu movimento com jutsu somado ao dano da sua arma.
+Ao atacar com armas usando genjutsu, você deve usar: 1d20 de genjutsu e 1d20 de percepção, assim, seu alvo cairá no genjutsu ao olhar para sua arma, mas você não cairá junto.
+Ao atacar com armas usando movimentos especiais de taijutsu suas rolagens são de: 1d20 de taijutsu e depois 1d20 de destreza, assim, o dano do seu equipamento é somado ao dano do seu movimento.
+
+
+MATERIAIS:
+Os materiais do RPG são divididos em Rankings: 
+C: Ferro, bronze, cobre, metal, ouro e madeira (Causando danos de: 1 até 6)
+B: Aço, Onix, Esmeralda, Madeira encantada, Diamante, água marinha, safira, rubi, ametista, Quartzo, citrino, turqueza, topázio, opala e granada (Causando danos de: 7 até 10)
+A: Hakum, Saizoku, Pedras de Gelel, Gelo Eterno, Hoshihoseki (Não só causam danos de 11 até 15 como também tem propriedades mágicas)
+S: Evébros, Utacto, Diamante Negro, Édamos, Seinarukesshō (Danos: 16 até 20 e propriedades que podem decidir combates)
+
+ESTADOS:
+Saudável: Seu ninja está bem, a saúde está boa e não tem nada afetando o mental dele.
+Quebrado: O seu ninja está com o mental afetado e não consegue tomar as decisões. (+3 Na rolagem em genjutsu).
+Fragilizado: O seu ninja está ferido e não consegue usar um de seus membros em combate. (+3 Na rolagem de ninjutsu e taijutsu).
+Sangrando: O seu ninja está sangrando e isso atrapalha ele de agir em combate. (Perde 1 de vida por turno dependendo do tamanho do sangramento).
+Exausto: O seu ninja precisa descansar, ele vai desmaiar no número de turnos de 1d6 no dado.
+Cegueira: O seu ninja não está enxergando o cenário. (+3 Na rolagem de percepção, taijutsu e ninjutsu).
+Exposto: O seu ninja está em uma posição péssima em combate. (Desvantagem no dado, role 2 vezes e pegue o pior resultado).
+Estratégia Falha: O seu ninja foi completamente lido em combate e o adversário sabe como ele se movimenta. (Todos os ataques do oponente causam danos dobrados no seu ninja).
+Resistência: O seu ninja consegue aguentar 1 hit no turno sem perder vida.
+Estratégia Forte: Ao ler o ninja adversário, você consegue fazer uma estratégia para combate-lo. (Todos os seus ataques no alvo dão o dobro de dano).
+Fortalecido: O seu ninja ficou mais forte. (+3 na habilidade onde ele foi fortalecido).
+Regeneração: O seu ninja consegue se regenerar em combate. (+1 de vida ou mais dependendo da forma que ele está se recuperando).
+Recuperação de Chakra: O seu ninja começa a regenerar chakra em combate. (+1 de chakra por turno, mas caso seja um ninja mais experiente, pode receber mais chakra).
+Preservado: Seu ninja está lutando com segurança. (Tem vantagem no dado, role duas vezes e pegue o melhor resultado).
+VILAS DISPONÍVEIS PARA JOGAR:
+Konohagakure (Konoha) [País do Fogo] – Vila dos Hokages e a primeira vila na qual criou o sistema de vilas grandes com ninjas treinados.
+Sunagakure (Suna) [País do Vento] – Vila dos Kazekages e conhecida por estar no deserto e ter grandes clãs manipuladores de marionetes e areia.
+Kumogakure (Kumo) [País do Raio] – Vila dos Raikages e conhecida por ter ninjas habilidosos e grandes lutadores. 
+Iwagakure (Iwa) [País da Terra] - Aldeia militarizada dos Tsuchikages, famosa por técnicas de Doton e manipulação de peso/terra. 
+Kirigakure (Kiri) [País da Água] – Vila dos Mizukages; famosa pelos Sete Espadachins da Névoa e pelo momento violento no qual vivem.
+Jangurugakure (Janguru) [País da Selva] – Vila da Jangurukage, conhecida por vir de um forte histórico de guerras na região e um povo muito alegre por natureza.
+Tanigakure (Tani) [País dos Rios] – Vila sem kage, apenas um líder pequeno, normalmente o País dos Rios vira parte dos cenários de combates das grandes nações, mas a vila é desconhecida pela maioria dos povos, só os kages e grandes geógrafos à conhecem e a vila é conhecida pelos seus mercenários e ninjas extremamente especializados, mesmo com sua baixa população.
+Amegakure (Ame) [País da Chuva] – Vila sem kage, comandada por Hanzo da Salamandra, um estado isolado que evita contato com as grandes vilas e apenas cuida de seus setores internos e possui máquinas.

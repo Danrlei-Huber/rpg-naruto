@@ -1,0 +1,521 @@
+CLÃS DAS VILAS DO RPG DE NARUTO E SUAS HABILIDADES:
+Konoha:
+- Senju:
+VIGOR: +2, NINJUTSU: +2, TAIJUTSU: +2, Vantagens nos rolls para aprender/criar jutsus e elementos, CHAKRA: +10.
+- Uchiha:
+Sharingan lvl1: PERCEPÇÃO: +2, Sharingan lvl 2: Consegue copiar jutsus, Sharingan lvl 3: Sabe quanto de vida o oponente tem e as próximas ações dele no combate.
+Facilidade com Katon.
+- Hyuga:
+Byakugan lvl 1: PERCEPÇÃO: +2, Byakugan lvl 2: Imune à cegueira, Byakugan lvl 3: Sabe quanto de vida o oponente tem, visão telescópica e aumento de +10 de Chakra ao ativar.
+Uso de Juken (Punho Suave) e TAIJUTSU: +2.
+- Uzumaki:
+Consegue ter o estado de resistência por 1 turno no começo do combate, CHAKRA: +10, SELAMENTOS: +2, consegue o estado de regeneração por 3 turnos após ser ferido pela primeira vez no combate.
+- Nara:
+Kagemane no jutsu (controle da sombra do adversário), NINJUTSU: +2, PERCEPÇÃO: +2, Vantagem na hora de montar uma estratégia para enfrentar um adversário, assim, ganhando o estado de Estratégia Forte com mais facilidade.
+- Akimichi:
+Conseguem transformar suas calorias corporais em tamanho físico, gerando vantagem nas lutas.
+Baika no Jutsu: aumenta o corpo, oferecendo: TAIJUTSU: +5, VIDA: +5.
+- Yamanaka:
+transferência de consciência, controle mental, NINJUTSU: +3.
+- Aburame:
+Possuem insetos que se alimentam do chakra do seu corpo, esses insetos podem ajudar nos combates e rastreiam para o usuário, NINJUTSU: +2.
+
+
+
+
+
+- Inuzuka:
+Possuem cachorros e podem fazer simbiose com os cachorros para realizarem movimentos giratórios em combate.
+NOME DO MOVIMENTO: Ataque Giratório Inuzuka.
+CUSTO: 1 de Estamina
+DANO: 4
+NÍVEL DO MOVIMENTO: 1
+RANK DO MOVIMENTO: C
+EXIGÊNCIAS: Ser um Inuzuka.
+AO USAR: Faz a simbiose com seu cão ninja e realizam ataques giratórios em conjunto causando danos no oponente com suas garras.
+- Sarutobi:
+Vantagens nos rolls para aprender/criar jutsus e elementos, CHAKRA: +10, facilidade com invocações.
+- Famílias menores (Personalizável).
+
+Suna:
+- Shirogane:
+Clã com técnicas especiais de marionetes, podendo controlar 2 marionetes simultaneamente aqueles que são jovens prodígios do clã.
+O clã tem a hiden de poder fazer marionetes de todo o tipo e materiais para elas, com seus membros querendo ser os maiores marionetistas do mundo como ambição natural.
+- Houki:
+Clã com a hiden: Houki Iryōjutsu. Esse jutsu pode ser invocado ao tocar o corpo de um ninja morto e ver com os próprios olhos a cena da morte dele com o ponto de vista em terceira pessoa.
+Os Houki iniciam com: 
+NOME DO MOVIMENTO: Ninjutsu Médico
+CUSTO: 1 de Chakra
+CURA: 5 de Vida
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+AO USAR: Ao tocar em um companheiro de combate, o ninja cura o aliado.
+
+NOME DO MOVIMENTO: Houki Iryōjutsu.
+CUSTO: 3 de Chakra
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+AO USAR: Esse jutsu pode ser invocado ao tocar o corpo de um ninja morto e ver com os próprios olhos a cena da morte dele com o ponto de vista em terceira pessoa dos 20 últimos segundos de vida dele sem poder ouvir pensamentos e memórias do ninja.
+Também tem vantagem em dar diagnósticos sobre venenos no corpo de ninjas.
+
+
+
+
+
+
+
+
+- Shinosuna:
+Conseguem manipular areia ou outros tipos de poeira.
+NOME DO MOVIMENTO: Jutsu de Manipulação de Areia.
+CUSTO: 1 de Chakra
+DANO: (1 Até 5)
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: D
+EXIGÊNCIAS: Estilo Areia.
+AO USAR: O ninja consegue controlar areia para se defender ou atacar um alvo.
+- Hai:
+Nascem com facilidade com o estilo vento, e iniciam com um abanador, podendo ser um leque ou outro tipo de condutor para seu Futon.
+NOME DA ARMA: Abanador
+CUSTO PARA PRODUÇÃO: 1 Tecido, 3 Madeiras
+DANO: 3
+NÍVEL DA ARMA: 1
+RANK DA ARMA: D
+AO USAR: Os abanadores causam danos quando são usados com Futon, detalhe: por ser uma arma focada em melhorar o Futon, ela não necessita da segunda rolagem de ninjutsu, usando apenas 1d20 de ninjutsu.
+- Sabakusasori:
+Clã com criadouros de escorpiões do deserto. Esse clã treina os escorpiões e fortalece eles, assim, fornecendo: chakra, alimentos especiais e outros métodos para que os escorpiões consigam fazer funções respectivas para eles, tornando o escorpião um ajudante pessoal e um pet.
+
+
+
+
+
+
+
+
+
+Kumo:
+- Chinoike:
+Os membros desse clã portam o Ketsuryūgan.
+Ketsuryūgan lvl 1: Enxerga o Chakra e Vida do Alvo, Ketsuryūgan lvl 2: Manipula ferro e sangue de um alvo, apenas imobilizando-o, Ketsuryūgan lvl 3: Consegue manipular o ferro e sangue de um alvo e fazê-lo causar danos a si mesmo.
+- B:
+VIGOR: +2, PERCEPÇÃO: +2, DESTREZA: +2, são adequados a serem portadores de bijuus por terem mais controle emocional sobre as criaturas.
+- Yotsuki:
+Físico naturalmente forte, TAIJUTSU: +1, facilidade com raiton, ESTAMINA: +3, Sobrecarga Yotsuki: Desde crianças, os membros do clã aprendem a selar uma quantidade de chakra em um pergaminho pessoal. Esse chakra fica armazenado e não pode ser usado normalmente enquanto estiver selado. Durante uma situação crítica, o Yotsuki pode romper o selo e reabsorver todo o chakra armazenado de uma vez. O diferencial é que esse chakra não serve apenas para aumentar a quantidade disponível: ele é imediatamente distribuído pelo corpo para potencializar músculos, nervos e circulação de chakra.
+NOME DO MOVIMENTO: Sobrecarga Yotsuki
+CUSTO: Exausto após o uso ao absorver muito chakra.
+NÍVEL DO TAIJUTSU: 1
+RANK DO TAIJUTSU: A
+EXIGÊNCIAS: Ser um Yotsuki ou aprender essa hiden com um Yotsuki.
+AO USAR: TAIJUTSU: +3, ESTAMINA: +7, CHAKRA: +20, ATAQUE BÁSICO: +10, Resistência e Preservado.
+
+
+
+
+
+
+
+
+
+
+
+- Raijin:
+Nascem com Raiton e tem Kekkei Genkai: Espada de Raijin.
+NOME DO MOVIMENTO: Espada de Raijin.
+CUSTO: 5 de Chakra
+DANO: 20
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: S
+EXIGÊNCIAS: Ser membro do clã Raijin
+AO USAR: Ao usar a Espada de Raijin, o ninja solta um raio de sua mão como se fosse uma espada em direção ao adversário, causando danos severos ao alvo.
+- Minashigo:
+Facilidade em Raiton e Doton e tem Kekkei Genkai: Fúria Sanguinária.
+NOME DO MOVIMENTO: Fúria Sanguinária.
+CUSTO: 10 de Chakra, após o uso em níveis mais altos, pode ferir o corpo do usuário
+NÍVEL DO JUTSU: 1 (Limite: 4)
+RANK DO JUTSU: S
+EXIGÊNCIAS: Ser membro do clã Minashigo
+AO USAR: Ao ativar a fúria sanguinária, o ninja se torna algo semelhante à um oni e tem estado de: Resistência, Regeneração, Estratégia Forte, TAIJUTSU: +3, ESTAMINA: +10. O poder do usuário aumenta à medida que ele bebe o sangue dos alvos em combate enquanto usa essa habilidade.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Iwa:
+- Kamizuru:
+Os membros desse clã têm abelhas e criadouros para esses insetos, assim, podendo aumentar o tamanho das abelhas e também usar elas para fazerem as funções que desejarem.
+NOME DO MOVIMENTO: Clone de Cera.
+CUSTO: 3 de Chakra e 1 de chakra por turno para cada clone.
+EFEITO: Role 1d4 para invocar até quatro clones de cera
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Ser um Kamizuru.
+AO USAR: Ao invocar até 4 clones de cera, eles ajudarão no combate e terão mais resistências que os clones normais, além de terem regeneração.
+- Sekiei:
+Os membros desse clã nascem com estilo quartzo, mas para usar o estilo quartzo em combate precisam usar o doton para trazer pedra para o campo de batalha, assim o quartzo pode ser usado depois de preparar o terreno.
+NOME DO MOVIMENTO: Armadura de Quartzo
+CUSTO: 1 de Chakra e 1 de Chakra por turno para manter
+EFEITO: Uma armadura de Quartzo cobre uma região do corpo do ninja, e oferece por 1 turno o efeito resistência para o ninja e diminui em 1 o dano recebido por ataques.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Ser um Sekiei
+AO USAR: Uma parte do corpo do ninja é coberta para defender o corpo dele de ataques, essa parte é coberta por quartzo criado a partir de materiais do cenário criando formações pelo corpo do ninja.
+
+
+
+
+
+
+
+
+- Saikutsu:
+Os membros do clã Saikutsu possuem a Kekkei Genkai de detectar vibrações na terra em até 10 metros em um raio de percepção. O jutsu inicial deles é: Sentido Sísmico (Shindō Kanchi) e ao tocar no chão sem nada atrapalhando o toque, eles podem ter uma informação sobre o que está nesse raio de percepção, desde minerais até seres vivos.
+NOME DO MOVIMENTO: Sentido Sísmico (Shindō Kanchi)
+CUSTO: 1 de Chakra para liberar e 1 de Chakra para manter por turno.
+EFEITO: Ao tocar no chão sem nada atrapalhando o toque, eles podem ter uma informação sobre o que está nesse raio de percepção, desde minerais até seres vivos.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: D
+EXIGÊNCIAS: Ser um Saikutsu
+AO USAR: Ao tocar no chão sem nada atrapalhar, o usuário pode detectar minérios tanto abaixo, como acima em um raio de 10 metros.
+- Keikaku:
+São cultivadores de argila e conseguem transformar essa argila em argila explosiva, assim sendo demolidores. Porém, também tem a kekkei genkai: Olhos da Argila.
+Esse clã consegue criar estátuas de argila e ao investir chakra nelas, eles conseguem ver pelos olhos dessas esculturas, além de poder explodir elas dependendo de qual tipo de argila usou. A hiden deles é a argila explosiva, enquanto ver pelos olhos de argila moldados por eles, é a kekkei genkai. OBS: Para poder enxergar pelos olhos das estátuas, eles obrigatoriamente precisam ter feito olhos nas estátuas de argila.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- Kajiya:
+Os Kajiya são os ferreiros de Iwa e basicamente do mundo ninja em tempos de paz. Eles possuem a habilidade do Tsuchikage Onoki e Mu, eles conseguem usar o Jinton (Estilo poeira) para poder criar armas e materiais para si. (OBS: eles não têm o jutsu dos Tsuchikages de desintegrar o que está dentro da forma criada por eles, eles apenas conseguem diminuir e aumentar o peso das coisas no começo, mas depois, caso se tornem mestres, podem se tornar ferreiros excelentes na moldagem de equipamentos, produção e uso da forja, além de poder usar o jutsu dos kages).
+NOME DO MOVIMENTO: Manipulação de Peso
+CUSTO: Gasta 1 de chakra para manter por turno.
+EFEITO: Diminui o peso de um objeto para facilitar o carregamento
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Ser um Kajiya e usar jinton (estilo poeira).
+AO USAR: Ao usar o jutsu da manipulação de peso, o usuário pode voar se usar em si mesmo, ou fazer algum objeto voar ou ficar muito leve para se carregar, assim, facilitando o transporte.
+Hiden: Forja de Poeira
+Os Kajiya utilizam sua capacidade de manipular partículas, poeira e peso junto com o calor das forjas.
+Eles conseguem controlar a poeira mineral e metálica produzida durante o processo de fabricação, mantendo-a concentrada em determinadas regiões da forja.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+KIRI:
+- Hōzuki:
+Os membros do clã Hōzuki podem transformar seu corpo em água e se manterem conscientes e se rematerializar, o clã não tem uma Kekkei Genkai específica, mas essa hiden de transformar o corpo em água é muito versátil e pode ser aperfeiçoada por mestres do clã.
+NOME DO MOVIMENTO: Hidratação.
+CUSTO: 1 de Chakra para começar e 1 de Chakra por turno para manter.
+EFEITO: O corpo do usuário pode se tornar água e manter sua consciência para se rematerializar.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Saber suiton e aprender com um Hōzuki
+AO USAR: O corpo do usuário vira água e aguenta temperaturas extremamente baixas, ataques inimigos e outros fatores, oferecendo o estado de Resistência enquanto estiver usando o jutsu, porém, não pode contra atacar enquanto usar esse jutsu.
+- Hoshigaki:
+Os Hoshigaki nascem com características de tubarão, eles podem respirar em baixo da água e tem facilidade para lutar na água, o Kekkei Genkai deles é: "Taijutsu do Dragão Aquático" ou Suiryū no Taijutsu.
+NOME DO MOVIMENTO: Suiryū no Taijutsu
+CUSTO: 2 de Estamina. 
+DANO: 4
+NÍVEL DO TAIJUTSU: 1
+RANK DO TAIJUTSU: C
+EXIGÊNCIAS: Ser um Hoshigaki.
+AO USAR: O usuário luta com facilidade dentro da água e esse movimento tem vantagem no dado na hora de lutar contra oponentes.
+Os Hoshigaki também têm a capacidade de dar rolls para rastrear inimigos que passaram pela água anteriormente, nadar mais rápido, enxergam em baixo da água e não tem desvantagem na hora de lutar em baixo da água. 
+(OBS: as últimas características deles podem ser melhoradas à medida que treinam).
+
+
+
+
+- Yuki:
+O clã Yuki possui a Kekkei Genkai do Hyōton (Estilo Gelo) e isso faz com que eles possam manipular gelo com suas habilidades. A Hiden deles seria o Shinkai no Iki (Sopro do Abismo), essa Hiden é difícil de dominar, mas ao dominar, o Yuki simplesmente consegue com um sopro abaixar a temperatura de um local o quanto quiser para: preparar armadilhas, preservar alimentos ou corpos e etc...
+(OBS: Na terceira guerra ninja, onde se passa o RPG, eles estão sendo perseguidos nesse momento dentro da vila porque sua Kekkei Genkai é poderosa e não pode cair em mãos inimigas).
+- Kaguya:
+Os membros desse clã possuem a Kekkei Genkai de manipular os ossos do próprio corpo aumentando a velocidade de crescimento deles, regeneração e etc... Porém, os membros desse clã têm uma cultura agressiva e muitas vezes perdem a cabeça com facilidade. O hiden deles é: Hone no Mai (Dança dos Ossos). É um estilo de Taijutsu onde eles aprendem a lutar usando os ossos para combater fisicamente os oponentes.
+NOME DO MOVIMENTO: Expansão de Ossos.
+CUSTO: 1 de Chakra.
+EFEITO: Expande um osso do usuário para servir como: arma, ou defesa, equipamento, etc...
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Ser um Kaguya
+AO USAR: O osso do usuário expande em velocidade anormal e cria uma ferramenta adequada para o desejo de seu criador.
+
+
+
+
+
+
+
+
+
+
+
+
+
+- Karatachi:
+Os membros do clã Karatachi tem naturalmente uma facilidade de absorver chakra, sendo essa sua Kekkei Genkai: “Sucção de Chakra”. A hiden do clã que só é conhecida pela alta sociedade é: “Técnica de Absorção de Chakra” essa técnica permite um Karatachi sugar o chakra de algo ou alguém, porém redistribuir isso, se tornando uma bateria de chakra em combate ajudando seus aliados em batalhas.
+NOME DO MOVIMENTO: Sucção de Chakra.
+CUSTO: Nenhum
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: A
+EXIGÊNCIAS: Ser um Karatachi
+AO USAR: A sucção de chakra suga o chakra de um jutsu, um ser vivo ou até um objeto para que possa ajudar o usuário a conseguir se encher com chakra com mais velocidade ou cancelar um ataque em sua direção, o detalhe: essa sucção ocorre com uma velocidade extrema e tem que ser gasto rapidamente esse chakra para não causar danos ao usuário.
+- Tachibana:
+Os Tachibana são exímios usuários do jutsu de natureza eles controlam plantas e flores, eles usam as flores e plantas para produzir venenos e rastrear através do chakra deles nas plantas. Kekkei Genkai: Kafuton (Estilo Floral).
+- Funato:
+O clã Funato é conhecido por ser um clã que costuma estar na baixa sociedade, sendo pescadores, marinheiros, piratas e etc... Eles têm a Kekkei Genkai: Chakra Marcador, onde um objeto pode ser marcado para eles localizarem sempre que precisarem, porém, tem um limite de distância e tempo pra localizar esse objeto sendo só a Kekkei deles, a Hiden seria: Marca de Navegação Funato, essa marca seria preparada por 3 dias com selos especiais do clã Funato e depois de preparar o objeto por 3 dias, eles conseguem localizar onde quer que o objeto esteja pelo resto de suas vidas.
+
+
+
+
+
+
+
+
+
+
+Janguru:
+- Mokuren:
+O clã Mokuren nascem podendo usar o estilo madeira encantada, não é necessariamente o mokuton. Eles precisam de solo com terra e umidade para poder usar seus jutsus e seus jutsus de clã custam muito mais chakra que o mokuton, porém, o efeito é mais forte por se tratar justamente de madeira encantada.
+
+- Karyō:
+O clã Karyō tem uma genética parecida com os Hoshigaki, porém, ao invés de nascerem com características de tubarão, nascem com características de felinos, mas muito mais humanizados que os Hoshigaki.
+PERCEPÇÃO: +5;
+VIGOR: +5;
+ESTAMINA: +5;
+- Enxergam no escuro;
+- Olfato mais aguçado;
+- Audição melhorada.
+NOME DO MOVIMENTO: Modo Predador
+CUSTO: 10 de Chakra
+EFEITO: Todas as rolagens de percepção, vigor e destreza são ignoradas e passam como um sucesso médio.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: B
+EXIGÊNCIAS: Ser um Karyō
+AO USAR: O usuário assume uma forma mais animalesca, mas ainda preserva seus traços humanos e seus sentidos e habilidades para caça e rastreamento ficam muito mais fortes.
+
+
+
+
+
+
+
+
+
+- Dokugan:
+O clã Dokugan são os melhores médicos do País da Selva, eles têm a Kekkei Genkai: Dokugan na qual se orgulham tanto que é o nome do próprio clã. Normalmente a personalidade dos membros desse clã é de pessoas egocêntricas naturalmente, mas mesmo sendo assim, eles lutam pelos outros em combate e apoiam com curas e diagnósticos.
+Dokugan lvl1: A circulação de chakra do alvo fica visível junto com seus pontos de chakra, Dokugan lvl 2: consegue ver as toxinas no organismo do alvo e as alterações químicas no corpo, Dokugan lvl 3: consegue ver as alterações na respiração do alvo, o veneno circulando pelo corpo e a vida do alvo.
+
+- Jurei:
+O clã Jurei tem seus integrantes nascendo recebendo uma semente espiritual (Kekkei Genkai) na qual cresce pelo chakra de seus membros. Essa semente absorve o chakra deles e além de permitir eles terem contato com o estilo natureza, eles têm uma conexão com uma espécie de planta em específico, onde podem se conectar ao chakra dessa espécie de planta e ganhar informações durante as sessões. Também tem suas hidens e jutsus que são ensinados a eles, mas não começam sabendo nenhum desses jutsus.
+
+- Shizume:
+O clã Shizume tem seus membros nascendo com características de camaleões. Isso favorece eles terem sua destreza e disfarces avançados, pois se camuflam com facilidade. A Kekkei Genkai deles é nascer com essas características de camaleão e sua hiden principal é:
+NOME DO MOVIMENTO: Camuflagem Natural
+CUSTO: 1 de Chakra para manter
+EFEITO: O usuário consegue se camuflar no ambiente, não ficando 100% invisível, mas conseguindo se disfarçar e dificultar a visão do oponente.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: B
+EXIGÊNCIAS: ser um Shizume
+AO USAR: Ao ficar camuflado no ambiente, o usuário ganha DESTREZA: +5, o oponente terá que usar percepção para tentar vê-lo para não receber punição de estado: Exposto.
+
+
+
+
+
+- Hebikawa:
+Os membros do clã Hebikawa nascem com características de serpentes, eles têm uma flexibilidade maior no corpo (DESTREZA: +5) e tem uma regeneração passiva por combate de +1 de vida por turno. Os Hebikawa também podem produzir venenos de seus dentes e eles tem o Estilo Veneno que nasce com eles e podem usar jutsus com venenos criados com chakra (Kekkei Genkai).
+
+- Amehana:
+A Kekkei Genkai dos Amehana é manipulação de umidade, podendo criar névoa, condensar água, retirar umidade do solo e etc... Eles têm vantagem natural em ambientes de selva.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tani:
+- Kageito:
+O clã Kageito são especialistas em armadilhas, eles têm a Hiden: Fios de Kageito. São normalmente conhecidos apenas dentro de Tanigakure e raramente fazem missões fora do país dos rios e são responsáveis por muitas das mortes daqueles que passam pelas fronteiras sem autorização prévia.
+NOME DO MOVIMENTO: Fios Kageito
+CUSTO: 1 de Chakra por turno para manter
+EFEITO: 1 até 3 fios de Chakra muito resistentes são invocados no local.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Aprender com um Kageito.
+AO USAR: O fio de chakra ao ser invocado, se gruda em algo e pode desde prender alguma coisa ou até preparar armadilhas explosivas, lançar e puxar kunais e shurikens de volta e etc...
+
+- Mizukagami:
+O clã Mizukagami é conhecido por ser os olhos de Tanigakure, eles têm a Kekkei Genkai de poder se conectar com a água e ver através dela se ela estiver preparada e carregada com o chakra dele. A hiden seria: Olho do Espelho d'Água.
+NOME DO MOVIMENTO: Olho do Espelho d'Água
+CUSTO: 3 de Chakra para ativar e 1 por turno para manter.
+EFEITO: O Mizukagami transforma uma superfície de água preparada em um ponto de observação.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+AO USAR: O usuário consegue observar através do reflexo da água uma região previamente marcada com seu chakra. Detalhe: não ouve, sente e etc... Apenas vê pela poça de água.
+
+
+
+
+
+
+
+- Iwabari:
+Os Iwabari seriam a equipe de resgate de Tanigakure, eles têm a Kekkei Genkai: Chakra Perfurador, eles conseguem materializar o chakra deles e perfurar materiais sólidos, eles basicamente salvam pessoas quando há desabamentos e abrem saídas para os companheiros. A hiden deles é: Punho Perfurante Iwabari.
+NOME DO MOVIMENTO: Punho Perfurante Iwabari
+CUSTO: 2 de Chakra
+DANO: 5
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Ser Iwabari.
+AO USAR: O usuário concentra chakra em sua mão e cria uma camada extremamente concentrada de chakra na região, permitindo que seu golpe atravesse materiais resistentes. Pode ser usado para perfurar pedras, paredes, armaduras e atingir adversários.
+
+- Karasu:
+Os Karasu são basicamente os correios, espiões e reconhecimento de Tanigakure. Eles cuidam de corvos e esses corvos naturalmente tem lealdade a eles.
+Kekkei Genkai: Chakra Corvídeo
+Os Karasu possuem uma característica especial no chakra que faz com que corvos sejam naturalmente atraídos por eles.
+O chakra de um Karasu pode ser transmitido para um corvo através do toque. Depois de receber esse chakra, o animal passa a reconhecer aquele Karasu como seu mestre, obedecendo comandos simples e retornando para ele. 
+A hiden: Olho do Corvo.
+NOME DO MOVIMENTO: Olho do Corvo
+CUSTO: 3 de Chakra para ativar e 1 de Chakra para manter
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: C
+EXIGÊNCIAS: Ser um Karasu
+AO USAR: O Karasu conecta seu chakra ao de um corvo previamente marcado, podendo enxergar através dos olhos do animal enquanto a técnica estiver ativa.
+
+
+
+- Shigure:
+O clã Shigure normalmente aparece na equipe como o suporte e consegue resolver problemas de enfrentar grupos de inimigos ou inimigos muito mais fortes que o grupo onde está. A Kekkei Genkai deles é: Lançamento de Chakra. 
+O Shigure consegue projetar seu próprio chakra para fora do corpo, fazendo com que ele carregue uma determinada intenção. Dependendo do desejo colocado no chakra, ele pode produzir diferentes efeitos sobre aquilo que atingir.
+Hiden: Desejo de Morte.
+NOME DO MOVIMENTO: Desejo de Morte.
+CUSTO: 5 de Chakra
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: A
+EXIGÊNCIAS: Ser um Shigure
+AO USAR: O Shigure concentra seu chakra e o lança contra um alvo, impregnando-o com seu desejo de enfraquecê-lo. Quando o chakra atinge o inimigo, ele provoca efeitos de estado negativos que reduzem sua capacidade de combate. Em níveis mais avançados, o efeito pode chegar ao ponto de reduzir a força do alvo pela metade.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ame:
+- Meneki:
+Os membros do clã Meneki nascem com a Kekkei Genkai: Sangue Imune. Essa Kekkei Genkai os permite usarem o chakra para envenenar o próprio sangue e usar isso em combate ou para armadilhas, além disso, uma das características deles é que eles são imunes à muitas doenças e venenos por conta de serem muito bem adaptados a isso. A hiden deles é: Pacto das Salamandras. Ao atingir uma certa idade, os membros do clã Meneki podem fazer um pacto com uma salamandra para invocar ela, normalmente, eles pegam salamandras fracas e tem que evoluir junto com suas invocações.
+
+- Rēdā:
+Os membros do clã Rēdā são especializados em rastreamento e investigação. A hiden deles é: Chuva Espetacular do Tigre.
+NOME DO MOVIMENTO: Chuva Espetacular do Tigre.
+CUSTO: 5 de Chakra e 1 de Chakra para manter.’
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: A
+EXIGÊNCIAS: Aprender com um Rēdā
+AO USAR: As nuvens de chuva são preenchidas com o seu chakra e as gotas são impregnadas, isso permite o usuário detectar tudo o que receba o contato das gotas, pois ao tocar alguém que não está registrado na vila, o chakra da gota de chuva é cortado e gera o alerta para o usuário.
+Kekkei Genkai: Pacificador.
+Essa Kekkei Genkai faz com que quando os ninjas olharem nos olhos do usuário, eles caiam em um genjutsu que libera dopamina neles enquanto estão paralisados. Eles se sentem como se estivessem no céu e vêm tudo o que acham de bom.
+
+
+
+
+
+
+
+
+
+
+- Tishu:
+Os membros do clã Tishu nascem com a Kekkei Genkai de Estilo Papel.
+A hiden do clã é: Armadilha de Papel.
+NOME DO MOVIMENTO: Armadilha de Papel.
+CUSTO: 40 de Chakra.
+DANO: 500 de vida.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: A
+EXIGÊNCIAS: Ser um Tishu.
+AO USAR: O membro transforma objetos ao redor em papel, utiliza papéis que já tem e pode transformar o próprio corpo em papel para criar uma explosão massiva por um longo período de tempo. (Detalhe: isso tem que ser preparado com antecedência).
+
+- Hīrō:
+Os Hiro são um clã muito conectado com o chakra, a Kekkei Genkai deles é a Armadura de Chakra.
+NOME DO MOVIMENTO: Armadura de Chakra
+CUSTO: 5 de Chakra e 2 de chakra por turno
+EFEITO: Estado Resistência até o Chakra acabar
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: S
+EXIGÊNCIAS: Ser um Hiro
+AO USAR: Uma armadura de chakra envolve o corpo do usuário e protege ele dos danos.
+Os Hiro têm a hiden: Extração de Alma
+NOME DO MOVIMENTO: Extração de Alma
+CUSTO: 20 de Chakra
+EFEITO: Suga a alma do alvo depois de 3 turnos segurando o peito ou a testa do alvo.
+NÍVEL DO JUTSU: 1
+RANK DO JUTSU: S
+EXIGÊNCIAS: Ser um Hiro
+AO USAR: Elimina instantaneamente o alvo depois de sugar a alma.
+
+
+- Shinkokuna:
+Esse clã tem um genjutsu como sua Kekkei Genkai e esse genjutsu faz as pessoas dormirem instantaneamente ao olhar para o dedo indicador do Shinkokuna por conta do hormônio do tédio que é aumentado em quantidades massivas no cérebro dele.
+NOME DO MOVIMENTO: Inércia Mental.
+CUSTO: 4 de Chakra
+DANO: 0
+NÍVEL DO GENJUTSU: 1
+RANK DO GENJUTSU: B
+EXIGÊNCIAS: Ser um Shinkokuna.
+AO USAR: O usuário ativa um genjutsu que coloca uma pessoa para dormir ao olhar para seu dedo indicador instantaneamente, isso tira 3 de estamina por turno com a pessoa dormindo.
+
