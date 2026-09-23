@@ -1,0 +1,23 @@
+// Transcrito de sistema-rpg.txt, seção "VILAS DISPONÍVEIS PARA JOGAR".
+export const VILAS = [
+  { id: 'konoha', nome: 'Konohagakure', apelido: 'Konoha', pais: 'País do Fogo',
+    descricao: 'Vila dos Hokages e a primeira vila na qual criou o sistema de vilas grandes com ninjas treinados.' },
+  { id: 'suna', nome: 'Sunagakure', apelido: 'Suna', pais: 'País do Vento',
+    descricao: 'Vila dos Kazekages e conhecida por estar no deserto e ter grandes clãs manipuladores de marionetes e areia.' },
+  { id: 'kumo', nome: 'Kumogakure', apelido: 'Kumo', pais: 'País do Raio',
+    descricao: 'Vila dos Raikages e conhecida por ter ninjas habilidosos e grandes lutadores.' },
+  { id: 'iwa', nome: 'Iwagakure', apelido: 'Iwa', pais: 'País da Terra',
+    descricao: 'Aldeia militarizada dos Tsuchikages, famosa por técnicas de Doton e manipulação de peso/terra.' },
+  { id: 'kiri', nome: 'Kirigakure', apelido: 'Kiri', pais: 'País da Água',
+    descricao: 'Vila dos Mizukages; famosa pelos Sete Espadachins da Névoa e pelo momento violento no qual vivem.' },
+  { id: 'janguru', nome: 'Jangurugakure', apelido: 'Janguru', pais: 'País da Selva',
+    descricao: 'Vila da Jangurukage, conhecida por vir de um forte histórico de guerras na região e um povo muito alegre por natureza.' },
+  { id: 'tani', nome: 'Tanigakure', apelido: 'Tani', pais: 'País dos Rios',
+    descricao: 'Vila sem kage, apenas um líder pequeno. Desconhecida pela maioria dos povos; conhecida pelos seus mercenários e ninjas extremamente especializados, mesmo com sua baixa população.' },
+  { id: 'ame', nome: 'Amegakure', apelido: 'Ame', pais: 'País da Chuva',
+    descricao: 'Vila sem kage, comandada por Hanzo da Salamandra. Um estado isolado que evita contato com as grandes vilas, cuida de seus setores internos e possui máquinas.' },
+];
+
+export function obterVila(id) {
+  return VILAS.find((v) => v.id === id);
+}
