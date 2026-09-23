@@ -5,8 +5,9 @@ import { montarAbas } from './ui/tabs.js';
 import { abrirDialogo, confirmar, avisar } from './ui/dialogo.js';
 import * as secaoFicha from './ui/secoes/ficha.js';
 import * as secaoPerfil from './ui/secoes/perfil.js';
+import * as secaoInventario from './ui/secoes/inventario.js';
 
-const SECOES = [secaoFicha, secaoPerfil];
+const SECOES = [secaoFicha, secaoPerfil, secaoInventario];
 
 function mostrarAviso(texto) {
   const el = document.getElementById('aviso');
