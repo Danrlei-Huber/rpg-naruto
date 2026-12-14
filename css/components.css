@@ -63,6 +63,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   border: 1px solid var(--cor-borda); cursor: pointer; }
 .estado:has(input:checked) { border-color: var(--cor-destaque); background: color-mix(in srgb, var(--cor-destaque) 12%, transparent); }
 .estado input { margin-top: 4px; }
+.estado:has(input:disabled) { cursor: default; }
+.estado--negativo:has(input:checked) { border-color: var(--cor-perigo); background: color-mix(in srgb, var(--cor-perigo) 12%, transparent); }
+.estado--negativo:has(input:checked) .estado__ico { color: var(--cor-perigo); }
 .estado small { display: block; color: var(--cor-texto-fraco); }
 .estado__ico { margin-right: var(--espaco-1); color: var(--cor-texto-fraco); }
 .estado:has(input:checked) .estado__ico { color: var(--cor-destaque); }

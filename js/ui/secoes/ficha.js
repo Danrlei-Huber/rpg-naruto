@@ -3,6 +3,7 @@ import { aplicarClasse, limitar, normalizarRecursos } from '../../core/rules.js'
 import { rolarTeste } from '../../core/dice.js';
 import { escapar, opcoes } from '../html.js';
 import { efeitoRolagem, tipoDeEfeito, ROTULOS_RESULTADO } from '../efeitos.js';
+import { estaSaudavel, alternarEstado } from '../../data/estados.js';
 import { icone, emblema, retrato, vilaDoPersonagem } from '../icones.js';
 
 export const id = 'ficha';
@@ -36,11 +37,16 @@ export function render(ficha, dados) {
       </div>
     </div>`).join('');
 
-  const estados = dados.ESTADOS.map((e) => `
-    <label class="estado" title="${escapar(e.descricao)}">
-      <input type="checkbox" data-estado="${e.id}"${ficha.estados.includes(e.id) ? ' checked' : ''}>
-      <span>${icone(e.id, { classe: 'estado__ico' })}${escapar(e.nome)}<small>${escapar(e.efeito)}</small></span>
-    </label>`).join('');
+  const saudavel = estaSaudavel(ficha.estados);
+  const estados = dados.ESTADOS.map((e) => {
+    const marcado = e.automatico ? saudavel : ficha.estados.includes(e.id);
+    const resumo = e.automatico ? 'Automático: sem estados negativos. Clique para limpá-los.' : e.efeito;
+    return `
+    <label class="estado${e.negativo ? ' estado--negativo' : ''}" title="${escapar(e.descricao)}">
+      <input type="checkbox" data-estado="${e.id}"${marcado ? ' checked' : ''}${e.automatico && marcado ? ' disabled' : ''}>
+      <span>${icone(e.id, { classe: 'estado__ico' })}${escapar(e.nome)}<small>${escapar(resumo)}</small></span>
+    </label>`;
+  }).join('');
 
   const vila = vilaDoPersonagem(ficha);
   return `
@@ -120,10 +126,8 @@ export function montar(root, ctx) {
     const cb = e.target.closest('[data-estado]');
     if (!cb) return;
     const ficha = ctx.obterFicha();
-    const idEstado = cb.dataset.estado;
-    ficha.estados = cb.checked
-      ? [...new Set([...ficha.estados, idEstado])]
-      : ficha.estados.filter((x) => x !== idEstado);
+    ficha.estados = alternarEstado(ficha.estados, cb.dataset.estado, cb.checked);
+    sincronizarEstados(root, ficha);
     ctx.salvar();
   });
 
@@ -154,6 +158,16 @@ export function montar(root, ctx) {
     atualizarRecurso(root, ficha, r);
     ctx.salvar();
   });
+}
+
+// Reflete ficha.estados nas caixas (Saudável é derivado dos estados negativos).
+function sincronizarEstados(root, ficha) {
+  const saudavel = estaSaudavel(ficha.estados);
+  for (const cb of root.querySelectorAll('[data-estado]')) {
+    const automatico = cb.dataset.estado === 'saudavel';
+    cb.checked = automatico ? saudavel : ficha.estados.includes(cb.dataset.estado);
+    cb.disabled = automatico && saudavel;
+  }
 }
 
 function atualizarRecurso(root, ficha, r, origem = null) {

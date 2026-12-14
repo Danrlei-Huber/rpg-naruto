@@ -4,28 +4,29 @@
 // dado: Confiante = vantagem (2d20, fica com o melhor); Cegueira = desvantagem (2d20, fica com o pior).
 // Preservado (-50% de dano) e Exposto (+50% de dano) mexem no dano, não no dado.
 export const ESTADOS = [
-  { id: 'saudavel', nome: 'Saudável', efeito: '—',
+  { id: 'saudavel', nome: 'Saudável', automatico: true,
+    efeito: 'Nenhum efeito negativo. Marcado automaticamente quando o ninja não tem estado negativo; marcá-lo limpa os estados negativos.',
     condicao: 'Seu ninja está bem, a saúde está boa e não tem nada afetando o mental dele.' },
-  { id: 'quebrado', nome: 'Quebrado',
+  { id: 'quebrado', negativo: true, nome: 'Quebrado',
     efeito: '+3 em todas as rolagens que envolvam pensar, quando não for combate e for algo apenas introspectivo. Em combate, lutando com o mental quebrado, o debuff é de -3 nas rolagens contra o inimigo.',
     condicao: 'O mental de seu ninja está afetado.',
     penalidade: { atributos: ['genjutsu'], valor: 3 } },
-  { id: 'fragilizado', nome: 'Fragilizado',
+  { id: 'fragilizado', negativo: true, nome: 'Fragilizado',
     efeito: '+3 na rolagem de ninjutsu e taijutsu quando não for para acertar um alvo. Contra um alvo, o debuff é de -3 na rolagem desses atributos.',
     condicao: 'O seu ninja sofreu um ataque poderoso.',
     penalidade: { atributos: ['ninjutsu', 'taijutsu'], valor: 3 } },
-  { id: 'sangrando', nome: 'Sangrando',
+  { id: 'sangrando', negativo: true, nome: 'Sangrando',
     efeito: 'Perde 3 de vida e 2 de estamina por turno, dependendo do tamanho do sangramento. Médio: não pode usar taijutsu de rank A e S. Grande: não pode usar ninjutsu de rank A e S. O mestre define o sangramento quando o ataque vem de arma cortante ou perfurante (espadas, kunais).',
     condicao: 'Seu ninja sofreu um ataque cortante ou perfurante.' },
-  { id: 'exausto', nome: 'Exausto', efeito: 'Desmaia em até 1d6 turnos.',
+  { id: 'exausto', negativo: true, nome: 'Exausto', efeito: 'Desmaia em até 1d6 turnos.',
     condicao: 'A estamina de seu ninja acabou (chegou a zero).' },
-  { id: 'cegueira', nome: 'Cegueira',
+  { id: 'cegueira', negativo: true, nome: 'Cegueira',
     efeito: 'Desvantagem nos rolls: role o dado 2 vezes e fique com o pior resultado. O mestre define quando uma ação no RP obstruiu ou removeu a visão do personagem.',
     condicao: 'Algo atrapalha seu ninja de ver.',
     dado: 'desvantagem' },
-  { id: 'exposto', nome: 'Exposto', efeito: 'Leva +50% de dano do oponente.',
+  { id: 'exposto', negativo: true, nome: 'Exposto', efeito: 'Leva +50% de dano do oponente.',
     condicao: 'Seu ninja está mal posicionado no grid do mapa.' },
-  { id: 'estrategia-falha', nome: 'Estratégia Falha',
+  { id: 'estrategia-falha', negativo: true, nome: 'Estratégia Falha',
     efeito: 'Mesmo que você vença na rolagem, algo negativo acontece com seu ninja no turno (definido pelo mestre).',
     condicao: 'Depois de 5 turnos de combate, o oponente pode rolar 1d20 para notar seu padrão: precisa tirar 10 ou mais se você não se defender, ou mais que você se defender. Só é removido se você fizer o mesmo com ele e vencer ou empatar. Pode ser tentado de novo a cada 5 turnos.' },
   { id: 'resistencia', nome: 'Resistência', efeito: 'O seu ninja consegue aguentar 1 hit no turno sem perder vida.',
@@ -53,7 +54,21 @@ export const ESTADOS = [
 // Estados que, juntos, dão Confiante automaticamente.
 export const REQUISITOS_CONFIANTE = ['estrategia-forte', 'fortalecido', 'preservado'];
 
-for (const e of ESTADOS) e.descricao = `${e.efeito === '—' ? '' : `${e.efeito} `}(${e.condicao})`.trim();
+for (const e of ESTADOS) e.descricao = `${e.efeito} (${e.condicao})`;
+
+export const ESTADOS_NEGATIVOS = ESTADOS.filter((e) => e.negativo).map((e) => e.id);
+
+/** Saudável é derivado: vale quando nenhum estado negativo está ativo. */
+export function estaSaudavel(estadosIds) {
+  return !estadosIds.some((id) => ESTADOS_NEGATIVOS.includes(id));
+}
+
+/** Liga/desliga um estado. Saudável não é guardado: marcá-lo remove os estados negativos. */
+export function alternarEstado(estadosIds, id, ativo) {
+  const atuais = estadosIds.filter((x) => x !== 'saudavel');
+  if (id === 'saudavel') return ativo ? atuais.filter((x) => !ESTADOS_NEGATIVOS.includes(x)) : atuais;
+  return ativo ? [...new Set([...atuais, id])] : atuais.filter((x) => x !== id);
+}
 
 export function obterEstado(id) {
   return ESTADOS.find((e) => e.id === id);

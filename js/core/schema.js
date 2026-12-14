@@ -125,7 +125,7 @@ function sanear(ficha) {
   ficha.ataqueBasico = Math.max(0, numeroOu(ficha.ataqueBasico, 1));
   for (const k of Object.keys(ficha.missoes)) ficha.missoes[k] = Math.max(0, numeroOu(ficha.missoes[k], 0));
   ficha.inventario.ryous = Math.max(0, numeroOu(ficha.inventario.ryous, 0));
-  ficha.estados = ficha.estados.filter((e) => typeof e === 'string');
+  ficha.estados = ficha.estados.filter((e) => typeof e === 'string' && e !== 'saudavel'); // Saudável é derivado
   if (!retratoValido(ficha.perfil.retrato)) ficha.perfil.retrato = '';
   ficha.tecnicas = ficha.tecnicas
     .filter((t) => t && typeof t === 'object')
