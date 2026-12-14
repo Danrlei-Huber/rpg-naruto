@@ -6,6 +6,8 @@ export function rolarDado(faces, rng = Math.random) {
 
 /**
  * Regra do sistema: rola 1d20; sucesso se o resultado for ≤ ao valor do atributo.
+ * Crítico (rolagem sem inimigo, menor é melhor): 1 natural é acerto crítico e 20 natural é falha
+ * crítica; decidem o teste mesmo com penalidade de estado.
  * Estados com penalidade somam +3 ao dado. Confiante (vantagem) e Cegueira (desvantagem) rolam 2d20 e ficam com o menor/maior.
  */
 export function rolarTeste({ atributo, valorAtributo, estados = [], rng = Math.random }) {
@@ -16,8 +18,10 @@ export function rolarTeste({ atributo, valorAtributo, estados = [], rng = Math.r
       : dados[0];
   const { total: modificador, estados: estadosAplicados } = modificadorDeEstado(atributo, estados);
   const resultado = dadoEscolhido + modificador;
+  const critico = dadoEscolhido === 1 ? 'positivo' : dadoEscolhido === 20 ? 'negativo' : null;
+  const sucesso = critico ? critico === 'positivo' : resultado <= valorAtributo;
   return {
     atributo, valorAtributo, dados, dadoEscolhido, modificador, estadosAplicados, resultado,
-    sucesso: resultado <= valorAtributo, dado,
+    sucesso, critico, dado,
   };
 }

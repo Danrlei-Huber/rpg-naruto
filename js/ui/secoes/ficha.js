@@ -2,6 +2,7 @@ import { ATRIBUTOS, RECURSOS, ROTULOS_ATRIBUTO, ROTULOS_RECURSO } from '../../co
 import { aplicarClasse, limitar, normalizarRecursos } from '../../core/rules.js';
 import { rolarTeste } from '../../core/dice.js';
 import { escapar, opcoes } from '../html.js';
+import { efeitoRolagem, tipoDeEfeito, ROTULOS_RESULTADO } from '../efeitos.js';
 import { icone, emblema, retrato, vilaDoPersonagem } from '../icones.js';
 
 export const id = 'ficha';
@@ -80,12 +81,16 @@ export function montar(root, ctx) {
         r.dados.length > 1 ? `Dados: ${r.dados.join(' e ')} (${r.dado}) → ${r.dadoEscolhido}` : `Dado: ${r.dadoEscolhido}`,
         r.modificador ? `Penalidade de estado: +${r.modificador} (${r.estadosAplicados.join(', ')})` : null,
         `Alvo: ≤ ${r.valorAtributo}`,
+        r.critico === 'positivo' ? '1 natural: acerto crítico.' : null,
+        r.critico === 'negativo' ? '20 natural: falha crítica.' : null,
       ].filter(Boolean);
+      const tipo = tipoDeEfeito(r);
       await ctx.abrirDialogo({
         titulo: `Teste de ${ROTULOS_ATRIBUTO[a]}`,
-        corpoHTML: `<div class="rolagem">
-          <div class="rolagem__resultado ${r.sucesso ? 'sucesso' : 'falha'}">${r.resultado}</div>
-          <p><strong>${r.sucesso ? 'Sucesso' : 'Falha'}</strong></p>
+        corpoHTML: `<div class="rolagem rolagem--${tipo}">
+          <div class="rolagem__palco">${efeitoRolagem(r)}
+            <div class="rolagem__resultado ${r.sucesso ? 'sucesso' : 'falha'}">${r.resultado}</div></div>
+          <p><strong>${ROTULOS_RESULTADO[tipo]}</strong></p>
           <p class="rolagem__detalhe">${linhas.map(escapar).join('<br>')}</p>
         </div>`,
       });

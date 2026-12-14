@@ -19,3 +19,6 @@ textarea { min-height: 0; }
 .identidade { grid-template-columns: auto 1fr; }
 .identidade__visual, .retrato--ficha { width: 22mm; height: 22mm; }
 .emblema { width: 9mm; height: 9mm; filter: grayscale(1); }
+.fx { display: none !important; }
+* { animation: none !important; }
+.tecnica__icone { border-color: #000; color: #000 !important; background: none; }

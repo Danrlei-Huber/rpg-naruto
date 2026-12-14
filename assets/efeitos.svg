@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Camadas de efeito (100x100) combinadas e animadas pelo CSS (.fx). Cor = currentColor.
+       Cada camada é um <use> próprio, para animar e colorir de forma independente. -->
+
+  <symbol id="fx-anel" viewBox="0 0 100 100"><!-- onda de chakra -->
+    <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 7"/>
+  </symbol>
+
+  <symbol id="fx-espiral" viewBox="0 0 100 100"><!-- concentração de chakra -->
+    <path d="M50 50a4 4 0 1 1 4 4 10 10 0 1 1 6-15 17 17 0 1 1-22-6 25 25 0 1 1-17 24"
+      fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="fx-estrela" viewBox="0 0 100 100"><!-- explosão de acerto crítico -->
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M50 4v16M50 80v16M4 50h16M80 50h16M17 17l11 11M72 72l11 11M83 17L72 28M28 72L17 83"/>
+    </g>
+    <path d="M50 30l5 14 15 1-12 9 4 15-12-8-12 8 4-15-12-9 15-1z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="fx-fumaca" viewBox="0 0 100 100"><!-- fumaça de falha -->
+    <g fill="currentColor" fill-opacity=".55">
+      <circle cx="30" cy="62" r="16"/><circle cx="52" cy="54" r="20"/><circle cx="72" cy="64" r="14"/>
+      <circle cx="44" cy="72" r="13"/><circle cx="62" cy="76" r="11"/>
+    </g>
+  </symbol>
+
+  <symbol id="fx-rachadura" viewBox="0 0 100 100"><!-- rachadura de falha crítica -->
+    <path d="M50 6l-6 20 10 10-12 14 8 12-10 32M44 26L28 22M54 36l20-6M42 50L22 56M50 62l18 10"
+      fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="fx-corte" viewBox="0 0 100 100"><!-- corte em arco -->
+    <path d="M12 78C30 40 60 20 90 14C64 30 42 52 26 86z" fill="currentColor"/>
+  </symbol>
+</svg>

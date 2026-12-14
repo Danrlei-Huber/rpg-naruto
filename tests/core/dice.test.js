@@ -70,3 +70,23 @@ test('devolve atributo e valor de entrada para a interface exibir', () => {
   assert.equal(r.atributo, 'percepcao');
   assert.equal(r.valorAtributo, 12);
 });
+
+test('1 natural é acerto crítico, mesmo com penalidade que estouraria o atributo', () => {
+  const r = rolarTeste({ atributo: 'genjutsu', valorAtributo: 2, estados: ['quebrado'], rng: seq(0) }); // 1 + 3 = 4 > 2
+  assert.equal(r.dadoEscolhido, 1);
+  assert.equal(r.critico, 'positivo');
+  assert.equal(r.sucesso, true);
+});
+
+test('20 natural é falha crítica, mesmo com atributo 20', () => {
+  const r = rolarTeste({ atributo: 'vigor', valorAtributo: 20, rng: seq(0.99) });
+  assert.equal(r.critico, 'negativo');
+  assert.equal(r.sucesso, false);
+});
+
+test('crítico usa o dado escolhido na vantagem', () => {
+  const r = rolarTeste({ atributo: 'vigor', valorAtributo: 5, estados: ['confiante'], rng: seq(0.99, 0) }); // 20 e 1 → 1
+  assert.equal(r.critico, 'positivo');
+  const s = rolarTeste({ atributo: 'vigor', valorAtributo: 5, rng: seq(0.5) });
+  assert.equal(s.critico, null);
+});

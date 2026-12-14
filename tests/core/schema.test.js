@@ -50,7 +50,7 @@ test('novaTecnica tem os campos do sistema', () => {
   const t = novaTecnica({ nome: 'Tigre Diurno', tipo: 'taijutsu' });
   assert.match(t.id, /^t_/);
   assert.deepEqual(Object.keys(t).sort(),
-    ['aoUsar', 'custo', 'dano', 'exigencias', 'id', 'nivel', 'nome', 'rank', 'tipo'].sort());
+    ['aoUsar', 'custo', 'dano', 'elemento', 'exigencias', 'id', 'nivel', 'nome', 'rank', 'tipo'].sort());
   assert.equal(t.tipo, 'taijutsu');
   assert.equal(t.nivel, 1);
   assert.equal(t.rank, 'D');

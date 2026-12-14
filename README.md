@@ -28,11 +28,22 @@ para trazê-lo em outro dispositivo.
 - `js/core/` — regras e persistência (sem DOM, testadas).
 - `js/data/` — classes, clãs, vilas, estados e materiais transcritos do `.docx`, do `.xlsx` e dos `.txt`.
 - `js/ui/` — seções da ficha (`secoes/`), ligação de campos (`bind.js`), abas e diálogo.
-- `tests/` — `node --test`.
+- `assets/` — SVGs desenhados à mão, sem build:
+  - `icones.svg`: sprite de ícones (`<symbol id="i-…">`, cor via `currentColor`), usado por `js/ui/icones.js`.
+  - `emblemas.svg`: emblemas **originais** das vilas (`e-<vila>`), com o fundo vindo da variável CSS `--cor-vila`.
+  - `efeitos.svg`: camadas de efeito (`fx-…`) que `js/ui/efeitos.js` combina e o CSS anima.
+  - `padrao-nuvens.svg`: padrão de fundo do cabeçalho.
+  Os ícones são referenciados por `<use href>`, então o site precisa ser servido por HTTP (como os módulos ES).
+- `tests/` — `node --test`. `tests/ui/icones.test.js` garante que todo ícone usado existe no sprite.
 
 ## Regras automatizadas
 
 - Rolagem: 1d20 ≤ atributo é sucesso. Estados com "+3 na rolagem" somam ao dado.
   Confiante rola 2d20 e fica com o menor (vantagem); Cegueira fica com o maior (desvantagem); os dois juntos se anulam.
   Estratégia Forte + Fortalecido + Preservado já contam como Confiante. Preservado/Exposto mudam o dano (−50%/+50%), não o dado.
+- Crítico (teste sem inimigo, menor é melhor): 1 natural é acerto crítico e 20 natural é falha crítica,
+  e eles decidem o teste mesmo com penalidade de estado.
+- Retrato: o Perfil aceita uma imagem, cortada em quadrado e reduzida para 256×256 (WebP). Ela fica salva na ficha
+  e vai junto ao exportar. Sem imagem, aparece uma silhueta com a bandana na cor da vila.
+- Animações respeitam `prefers-reduced-motion` e não aparecem na impressão.
 - "Aplicar base da classe" e "Aplicar bônus do clã" são botões explícitos e pedem confirmação.

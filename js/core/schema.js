@@ -1,3 +1,5 @@
+import { ELEMENTOS } from '../data/elementos.js';
+
 export const SCHEMA_VERSAO = 1;
 export const ATRIBUTOS = ['ninjutsu', 'taijutsu', 'genjutsu', 'selamentos', 'destreza', 'percepcao', 'vigor'];
 export const RECURSOS = ['vida', 'chakra', 'estamina'];
@@ -71,6 +73,7 @@ export function novaTecnica(sobrescrever = {}) {
     rank: 'D',
     exigencias: '',
     aoUsar: '',
+    elemento: '', // opcional: id de ELEMENTOS
     ...sobrescrever,
   };
 }
@@ -130,6 +133,7 @@ function sanear(ficha) {
       const { id, ...resto } = t;
       const sobrescrever = { ...resto, nivel: Math.max(1, numeroOu(t.nivel, 1)) };
       if (typeof id === 'string' && id) sobrescrever.id = id;
+      if (!ELEMENTOS.some((e) => e.id === sobrescrever.elemento)) sobrescrever.elemento = '';
       return novaTecnica(sobrescrever);
     });
   return ficha;
