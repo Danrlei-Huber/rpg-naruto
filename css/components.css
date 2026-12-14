@@ -123,12 +123,62 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .elemento--raiton { --cor-el: var(--cor-raiton); } .elemento--senjutsu { --cor-el: var(--cor-senjutsu); }
 
 /* Referência */
-.referencia details { border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: var(--espaco-2) var(--espaco-3); }
-.referencia summary { cursor: pointer; font-weight: 600; }
+.ref-topo { display: flex; gap: var(--espaco-2); align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 2; }
+.ref-topo input { flex: 1 1 240px; }
+.ref-layout { display: grid; gap: var(--espaco-4); min-width: 0; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .ref-layout { grid-template-columns: 210px minmax(0, 1fr); align-items: start; } }
+.referencia { min-width: 0; }
+.ref-indice { display: flex; gap: var(--espaco-1); overflow-x: auto; padding: var(--espaco-2); border-radius: var(--raio);
+  background: color-mix(in srgb, var(--cor-superficie) 92%, transparent); border: 1px solid var(--cor-borda);
+  position: sticky; top: 64px; z-index: 1; }
+@media (min-width: 900px) { .ref-indice { flex-direction: column; overflow: visible; } }
+.ref-indice__link { display: flex; align-items: center; gap: var(--espaco-2); padding: var(--espaco-2) var(--espaco-3);
+  border-radius: 6px; color: var(--cor-texto-fraco); text-decoration: none; white-space: nowrap; }
+.ref-indice__link:hover { color: var(--cor-texto); background: var(--cor-superficie-2); }
+.ref-indice__link--ativo { color: var(--cor-destaque); background: color-mix(in srgb, var(--cor-destaque) 12%, transparent); }
+.ref-indice__link--vazio { opacity: .35; }
+.ref-indice__conta { margin-left: auto; font-size: .75rem; font-weight: 700; color: var(--cor-destaque); }
+.ref-conteudo { display: grid; gap: var(--espaco-4); min-width: 0; }
+.ref-secao { scroll-margin-top: 80px; }
+.ref-secao__titulo { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-2); }
+.ref-secao__titulo h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; }
+.ref-copiar { opacity: .6; } .ref-copiar:hover { opacity: 1; }
+.referencia h3 { margin: var(--espaco-4) 0 var(--espaco-2); font-size: 1rem; display: flex; align-items: center; gap: var(--espaco-2); }
+.ref-lista { margin: 0; padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
+.ref-tabela { overflow-x: auto; }
 .referencia table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .referencia th, .referencia td { text-align: left; padding: var(--espaco-1) var(--espaco-2); border-bottom: 1px solid var(--cor-borda); vertical-align: top; }
-.referencia h3 { margin: var(--espaco-3) 0 var(--espaco-1); font-size: 1rem; }
 .referencia td ol { margin: 0; padding-left: 1.2em; }
+.ref-estados { display: grid; gap: var(--espaco-2); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.ref-estado { --cor-est: var(--cor-chakra); padding: var(--espaco-3); border-radius: var(--raio); border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-est); background: var(--cor-superficie-2); font-size: .88rem; }
+.ref-estado.estado--negativo { --cor-est: var(--cor-perigo); } .ref-estado.estado--saudavel { --cor-est: var(--cor-estamina); }
+.ref-estado__topo { display: flex; gap: var(--espaco-3); align-items: center; margin-bottom: var(--espaco-2); }
+.ref-estado p { margin: var(--espaco-1) 0 0; }
+.ref-modelos { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: var(--espaco-3); }
+.ref-modelo { padding: var(--espaco-3); border-radius: var(--raio); border: 1px solid var(--cor-borda); background: var(--cor-superficie-2); }
+.ref-modelo h3 { margin-top: 0; }
+.ref-modelo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px var(--espaco-2); font-size: .85rem; }
+.ref-modelo dt { color: var(--cor-texto-fraco); } .ref-modelo dd { margin: 0; }
+.ref-chips { display: flex; flex-wrap: wrap; gap: var(--espaco-1); margin: var(--espaco-2) 0; }
+.ref-chip { border-radius: 999px; padding: 2px var(--espaco-3); font-size: .85rem; }
+.ref-chip[aria-pressed="true"] { background: var(--cor-destaque); color: var(--cor-destaque-texto); border-color: var(--cor-destaque); }
+.ref-rank { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-weight: 800; font-size: .8rem;
+  background: var(--cor-superficie-2); border: 1px solid var(--cor-borda); }
+.ref-rank--B { color: var(--cor-chakra); } .ref-rank--A { color: var(--cor-senjutsu); } .ref-rank--S { color: var(--cor-raiton); border-color: var(--cor-raiton); }
+.ref-vilas { display: grid; gap: var(--espaco-2); }
+.ref-vila { border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie-2); }
+.ref-vila summary { display: flex; align-items: center; gap: var(--espaco-3); padding: var(--espaco-2) var(--espaco-3); cursor: pointer; }
+.ref-vila__texto { display: grid; } .ref-vila__texto small { color: var(--cor-texto-fraco); }
+.emblema--vila { width: 44px; height: 44px; }
+.ref-vila > .ajuda { padding: 0 var(--espaco-3); }
+.ref-clas { display: grid; gap: var(--espaco-2); padding: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.ref-cla { padding: var(--espaco-2) var(--espaco-3); border-radius: 6px; background: var(--cor-superficie); border: 1px solid var(--cor-borda); font-size: .88rem; }
+.ref-cla h4 { margin: 0 0 var(--espaco-1); } .ref-cla p { margin: 0; color: var(--cor-texto-fraco); }
+.ref-cla__tecnicas { margin: var(--espaco-2) 0 0; padding-left: 1em; display: grid; gap: 2px; }
+.oculto-busca, .oculto-rank { display: none !important; }
+.link-regras { color: var(--cor-destaque); font-size: .9rem; text-decoration: none; }
+.link-regras:hover { text-decoration: underline; }
 
 /* Diálogo */
 dialog { border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie);
@@ -215,3 +265,4 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
   .fx__camada, .tecnica__icone .ico { animation: none !important; }
   .fx__estrela, .fx__espiral { opacity: .6; }
 }
+.ref-copiar--ok { color: var(--cor-estamina); opacity: 1; } .ref-copiar--erro { color: var(--cor-perigo); opacity: 1; }

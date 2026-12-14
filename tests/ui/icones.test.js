@@ -40,3 +40,11 @@ test('sprite cobre atributos, recursos, elementos e estados', () => {
     'vida', 'chakra', 'estamina', ...dados.ELEMENTOS.map((e) => e.id), ...dados.ESTADOS.map((e) => e.id), 'arma', 'dado'];
   for (const n of nomes) assert.ok(idsNoSprite.has(`i-${n}`), n);
 });
+
+test('todo SVG de assets é XML válido (comentário com "--" invalida o arquivo inteiro)', () => {
+  for (const nome of ['icones.svg', 'emblemas.svg', 'efeitos.svg', 'padrao-nuvens.svg']) {
+    const svg = readFileSync(new URL(`../../assets/${nome}`, import.meta.url), 'utf8');
+    for (const [, corpo] of svg.matchAll(/<!--([\s\S]*?)-->/g)) assert.ok(!corpo.includes('--'), `${nome}: "--" em comentário`);
+    assert.equal((svg.match(/<symbol\b/g) ?? []).length, (svg.match(/<\/symbol>/g) ?? []).length, nome);
+  }
+});

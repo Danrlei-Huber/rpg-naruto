@@ -95,7 +95,10 @@ const ctx = {
   salvar,
   rerender: renderizar,
   abrirDialogo, confirmar, avisar,
+  imprimirReferencia() { imprimindoReferencia = true; window.print(); },
 };
+
+let imprimindoReferencia = false;
 
 function rotuloFicha(f) {
   return f.nome?.trim() || 'Sem nome';
@@ -171,12 +174,27 @@ inputImportar.addEventListener('change', async () => {
 
 atualizarSeletor();
 
-montarAbas(document.getElementById('abas'), SECOES, {
+const abas = montarAbas(document.getElementById('abas'), SECOES, {
   storage,
   aoTrocar(id) { abaAtual = id; renderizar(); },
 });
 
+// Links diretos: #referencia ou #referencia/<seção> abre a Referência e rola até a seção.
+function abrirPeloEndereco() {
+  const m = location.hash.match(/^#referencia(?:\/([\w-]+))?$/);
+  if (!m) return;
+  if (abaAtual !== 'referencia') abas.ativar('referencia');
+  if (m[1]) secaoReferencia.rolarParaSecao(main, m[1]);
+}
+window.addEventListener('hashchange', abrirPeloEndereco);
+abrirPeloEndereco();
+
 function renderizarTudo() {
+  if (imprimindoReferencia) { // imprime só a Referência, com tudo aberto
+    main.querySelectorAll('.referencia details').forEach((d) => { d.open = true; });
+    main.querySelectorAll('.oculto-busca, .oculto-rank').forEach((el) => el.classList.remove('oculto-busca', 'oculto-rank'));
+    return;
+  }
   const raizes = SECOES.filter((s) => s.id !== 'referencia').map((secao) => {
     const raiz = document.createElement('div');
     raiz.className = 'secao-raiz';
@@ -188,5 +206,5 @@ function renderizarTudo() {
 }
 
 window.addEventListener('beforeprint', renderizarTudo);
-window.addEventListener('afterprint', renderizar);
+window.addEventListener('afterprint', () => { imprimindoReferencia = false; renderizar(); });
 window.addEventListener('beforeunload', () => { if (temporizador) salvarAgora(); });

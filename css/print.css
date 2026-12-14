@@ -25,3 +25,8 @@ textarea { min-height: 0; }
 * { animation: none !important; }
 .tecnica__icone { border-color: #000; color: #000 !important; background: none; }
 body::before { display: none; }
+.ref-topo, .ref-indice, .ref-copiar, .ref-chips, .link-regras { display: none !important; }
+.ref-layout { display: block; }
+.ref-secao { break-inside: auto; margin-bottom: 8pt; }
+.ref-estado, .ref-modelo, .ref-cla, .ref-vila { border: 1px solid #999; background: none; break-inside: avoid; }
+.ref-estados, .ref-modelos, .ref-clas { grid-template-columns: 1fr 1fr; }

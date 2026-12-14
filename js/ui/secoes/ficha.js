@@ -60,7 +60,7 @@ export function render(ficha, dados) {
   const estados = `${faixaSaudavel}
     ${grupo('Negativos', dados.ESTADOS.filter((e) => e.negativo))}
     ${grupo('Positivos', dados.ESTADOS.filter((e) => !e.negativo && !e.automatico))}
-    <p class="ajuda">Passe o mouse sobre um estado para ver a regra completa; todas estão na aba Referência.</p>`;
+    <p class="ajuda">Passe o mouse sobre um estado para ver a regra completa, ou use "Ver regras".</p>`;
 
   const vila = vilaDoPersonagem(ficha);
   return `
@@ -84,7 +84,7 @@ export function render(ficha, dados) {
       <section class="cartao"><h2>Atributos</h2>${atributos}</section>
       <section class="cartao"><h2>Recursos</h2>${recursos}</section>
     </div>
-    <section class="cartao painel-estados"><h2>Estado</h2>${estados}</section>
+    <section class="cartao painel-estados"><div class="cartao__cabecalho"><h2>Estado</h2><a class="link-regras" href="#referencia/estados">Ver regras →</a></div>${estados}</section>
   </div>`;
 }
 
