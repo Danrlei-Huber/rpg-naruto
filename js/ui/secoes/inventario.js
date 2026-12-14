@@ -1,5 +1,10 @@
 export const id = 'inventario';
 export const titulo = 'Inventário';
+export const subsecoes = [
+  { id: 'costas', titulo: 'Costas' },
+  { id: 'cintura', titulo: 'Cintura' },
+  { id: 'pernas', titulo: 'Pernas' },
+];
 
 const MOCHILAS = [
   { chave: 'costas', rotulo: 'Mochila das costas', espacos: 8 },
@@ -13,7 +18,7 @@ function mochila({ chave, rotulo, espacos }) {
       <span>${i + 1}.</span>
       <input aria-label="${rotulo}, espaço ${i + 1}" data-bind="inventario.${chave}.${i}" placeholder="vazio">
     </div>`).join('');
-  return `<section class="cartao"><h2>${rotulo} (${espacos})</h2><div class="mochila">${slots}</div></section>`;
+  return `<section class="cartao" data-subsecao="${chave}"><h2>${rotulo} (${espacos})</h2><div class="mochila">${slots}</div></section>`;
 }
 
 export function render() {

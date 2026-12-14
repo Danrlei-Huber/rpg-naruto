@@ -90,3 +90,22 @@ test('crítico usa o dado escolhido na vantagem', () => {
   const s = rolarTeste({ atributo: 'vigor', valorAtributo: 5, rng: seq(0.5) });
   assert.equal(s.critico, null);
 });
+
+test('rolarLivre: 1d20 sem estados', async () => {
+  const { rolarLivre } = await import('../../js/core/dice.js');
+  const r = rolarLivre({ rng: seq(0.45) });
+  assert.deepEqual(r.dados, [10]);
+  assert.equal(r.dadoEscolhido, 10);
+  assert.equal(r.dado, 'nenhum');
+});
+
+test('rolarLivre: Confiante fica com o menor, Cegueira com o maior', async () => {
+  const { rolarLivre } = await import('../../js/core/dice.js');
+  const v = rolarLivre({ estados: ['confiante'], rng: seq(0.5, 0.1) }); // 11 e 3
+  assert.deepEqual(v.dados, [11, 3]);
+  assert.equal(v.dadoEscolhido, 3);
+  assert.equal(v.dado, 'vantagem');
+  const d = rolarLivre({ estados: ['cegueira'], rng: seq(0.5, 0.1) });
+  assert.equal(d.dadoEscolhido, 11);
+  assert.equal(d.dado, 'desvantagem');
+});

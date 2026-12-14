@@ -73,20 +73,8 @@ button.icone .ico { margin: 0; width: 1.25em; height: 1.25em; }
 .visualmente-oculto {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-.cabecalho {
-  display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center;
-  padding: var(--espaco-3) var(--espaco-4);
-  background-color: color-mix(in srgb, var(--cor-superficie) 86%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--cor-borda);
-  background-image: url("../assets/padrao-nuvens.svg"); background-size: 160px 80px;
-}
-.cabecalho__titulo { font-size: 1.25rem; margin: 0; display: flex; align-items: center; gap: var(--espaco-2); }
-.ico--marca { width: 1.4em; height: 1.4em; color: var(--cor-destaque); }
-.cabecalho__titulo span { color: var(--cor-destaque); }
-.cabecalho__fichas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; margin-left: auto; }
-.cabecalho__fichas select { width: auto; min-width: 160px; }
-.conteudo { padding: var(--espaco-4); max-width: 1100px; margin: 0 auto; }
+.conteudo { padding: var(--espaco-6) var(--espaco-4); max-width: 1100px; margin: 0 auto; }
+@media (min-width: 1024px) { .conteudo { padding: var(--espaco-6) 32px 48px; } }
 .aviso {
   padding: var(--espaco-2) var(--espaco-4); background: var(--cor-perigo); color: #fff; text-align: center;
 }

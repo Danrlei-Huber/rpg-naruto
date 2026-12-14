@@ -8,6 +8,11 @@ import { icone, emblema, retrato, vilaDoPersonagem } from '../icones.js';
 
 export const id = 'ficha';
 export const titulo = 'Ficha';
+export const subsecoes = [
+  { id: 'atributos', titulo: 'Atributos' },
+  { id: 'recursos', titulo: 'Recursos' },
+  { id: 'estado', titulo: 'Estado' },
+];
 
 function porcentagem(rec) {
   if (!rec.max) return 0;
@@ -81,10 +86,10 @@ export function render(ficha, dados) {
       <p class="ajuda">Teste: role 1d20 no botão do dado; sucesso se o resultado for menor ou igual ao atributo.</p>
     </section>
     <div class="grade--2 grade">
-      <section class="cartao"><h2>Atributos</h2>${atributos}</section>
-      <section class="cartao"><h2>Recursos</h2>${recursos}</section>
+      <section class="cartao" data-subsecao="atributos"><h2>Atributos</h2>${atributos}</section>
+      <section class="cartao" data-subsecao="recursos"><h2>Recursos</h2>${recursos}</section>
     </div>
-    <section class="cartao painel-estados"><div class="cartao__cabecalho"><h2>Estado</h2><a class="link-regras" href="#referencia/estados">Ver regras →</a></div>${estados}</section>
+    <section class="cartao painel-estados" data-subsecao="estado"><div class="cartao__cabecalho"><h2>Estado</h2><a class="link-regras" href="#referencia/estados">Ver regras →</a></div>${estados}</section>
   </div>`;
 }
 

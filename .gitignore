@@ -12,3 +12,9 @@ node_modules/
 
 # Originais dos papéis de parede (o site usa as versões leves de assets/fundos/)
 assets/wall/
+
+# Originais das imagens dos países (o site usa as versões leves de assets/fundos/)
+assets/paises/
+
+# Músicas (protegidas por direitos autorais): só na máquina local, o player some se faltar o arquivo
+assets/musicas/

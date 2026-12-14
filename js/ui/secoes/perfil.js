@@ -8,6 +8,11 @@ import { processarRetrato } from '../retrato.js';
 
 export const id = 'perfil';
 export const titulo = 'Perfil';
+export const subsecoes = [
+  { id: 'retrato', titulo: 'Retrato' },
+  { id: 'perfil', titulo: 'Dados pessoais' },
+  { id: 'cla', titulo: 'Clã' },
+];
 
 export function descreverBonus(bonus) {
   if (!bonus) return '';
@@ -52,7 +57,7 @@ export function render(ficha, dados) {
   const vila = vilaDoPersonagem(ficha);
   return `
   <div class="secao">
-    <section class="cartao retrato-cartao"><h2>Retrato</h2>
+    <section class="cartao retrato-cartao" data-subsecao="retrato"><h2>Retrato</h2>
       <div class="retrato-cartao__corpo">
         ${retrato(p.retrato, vila, { classe: 'retrato--perfil' })}
         <div class="retrato-cartao__acoes">
@@ -62,7 +67,7 @@ export function render(ficha, dados) {
         </div>
       </div>
     </section>
-    <section class="cartao"><h2>Perfil do personagem</h2>
+    <section class="cartao" data-subsecao="perfil"><h2>Perfil do personagem</h2>
       <div class="grade">
         ${campo('Kekkei Genkai', 'perfil.kekkeiGenkai')}
         ${campo('Altura', 'perfil.altura')}
@@ -80,7 +85,7 @@ export function render(ficha, dados) {
           <textarea id="perfil-historia" data-bind="perfil.historia"></textarea></div>
       </div>
     </section>
-    <section class="cartao"><h2>Clã</h2>${painelCla(obterCla(p.cla))}</section>
+    <section class="cartao" data-subsecao="cla"><h2>Clã</h2>${painelCla(obterCla(p.cla))}</section>
   </div>`;
 }
 

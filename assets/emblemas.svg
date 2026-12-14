@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- Emblemas originais das vilas (não reproduzem os símbolos oficiais do anime).
        Medalhão 64x64: fundo na cor da vila (variável CSS cor-vila), motivo em traço escuro.
-       Uso: <svg class="emblema" style="cor-vila:#hex"><use href="./assets/emblemas.svg#e-konoha"/></svg> -->
+       Uso: svg.emblema (com a variável cor-vila) > use[href="./assets/emblemas.svg#e-konoha"] -->
 
   <symbol id="e-konoha" viewBox="0 0 64 64"><!-- País do Fogo: chama tripla -->
     <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #e8742c)" stroke="#0006" stroke-width="2"/>

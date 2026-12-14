@@ -27,21 +27,19 @@
 </head>
 <body>
   <div id="aviso" class="aviso" role="status" hidden></div>
-  <header id="cabecalho" class="cabecalho">
-    <h1 class="cabecalho__titulo"><svg class="ico ico--marca" aria-hidden="true" focusable="false"><use href="./assets/icones.svg#i-ninjutsu"></use></svg>Ficha <span>RPG de Naruto</span></h1>
-    <div class="cabecalho__fichas">
-      <label class="visualmente-oculto" for="seletor-ficha">Ficha ativa</label>
-      <select id="seletor-ficha"></select>
-      <button type="button" id="btn-nova-ficha"><svg class="ico" aria-hidden="true" focusable="false"><use href="./assets/icones.svg#i-nova"></use></svg>Nova</button>
-      <button type="button" id="btn-duplicar-ficha"><svg class="ico" aria-hidden="true" focusable="false"><use href="./assets/icones.svg#i-duplicar"></use></svg>Duplicar</button>
-      <button type="button" id="btn-excluir-ficha" class="perigo"><svg class="ico" aria-hidden="true" focusable="false"><use href="./assets/icones.svg#i-excluir"></use></svg>Excluir</button>
-      <button type="button" id="btn-exportar"><svg class="ico" aria-hidden="true" focusable="false"><use href="./assets/icones.svg#i-exportar"></use></svg>Exportar</button>
-      <button type="button" id="btn-importar"><svg class="ico" aria-hidden="true" focusable="false"><use href="./assets/icones.svg#i-importar"></use></svg>Importar</button>
-      <input type="file" id="input-importar" accept="application/json,.json" hidden>
+  <div class="app">
+    <aside id="menu" class="menu" aria-label="Menu principal"></aside>
+    <div id="menu-fundo" class="menu-fundo" hidden></div>
+    <div class="area">
+      <div class="barra-topo">
+        <button type="button" id="btn-menu" class="icone barra-topo__menu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="./assets/icones.svg?v=4#i-menu"></use></svg></button>
+        <nav id="trilha" class="trilha" aria-label="Você está em"></nav>
+        <div id="personagem-topo" class="personagem-topo" aria-live="polite"></div>
+      </div>
+      <main id="conteudo" class="conteudo"></main>
     </div>
-  </header>
-  <nav id="abas" class="abas" aria-label="Seções da ficha"></nav>
-  <main id="conteudo" class="conteudo"></main>
+  </div>
+  <input type="file" id="input-importar" accept="application/json,.json" hidden>
   <dialog id="dialogo"></dialog>
   <script type="module" src="./js/app.js"></script>
 </body>

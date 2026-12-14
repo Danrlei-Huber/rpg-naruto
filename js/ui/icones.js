@@ -2,7 +2,8 @@ import { escapar } from './html.js';
 import { obterVila } from '../data/vilas.js';
 
 // Ícones do sprite assets/icones.svg. Herdam a cor do texto (currentColor).
-export const SPRITE = './assets/icones.svg';
+// Mude a versão ao alterar o sprite: o navegador guarda o SVG em cache à parte do CSS e do JS.
+export const SPRITE = './assets/icones.svg?v=4';
 
 /** Ícone decorativo (aria-hidden). Passe `rotulo` só quando o ícone estiver sozinho e precisar ser lido. */
 export function icone(nome, { classe = '', rotulo = '' } = {}) {

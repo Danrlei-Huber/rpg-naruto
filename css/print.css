@@ -1,7 +1,7 @@
 @page { margin: 12mm; }
 body { background: #fff; color: #000; font-size: 11pt; }
-.cabecalho__fichas, .abas, .aviso, button, .ajuda, dialog { display: none !important; }
-.cabecalho { border: none; padding: 0 0 8pt; background: none; }
+.menu, .menu-fundo, .barra-topo, .aviso, button, .ajuda, dialog { display: none !important; }
+.app { display: block; }
 .conteudo { max-width: none; padding: 0; }
 .impressao__titulo { font-size: 14pt; margin: 14pt 0 6pt; border-bottom: 2px solid #000; }
 .secao-raiz { break-inside: avoid; }
@@ -16,7 +16,7 @@ textarea { min-height: 0; }
 .estado__marca { display: none; }
 .grade--2 { grid-template-columns: 1fr 1fr; }
 .ico { color: #000 !important; }
-.cabecalho { background-image: none; }
+
 .retrato-cartao, .emblema--campo { display: none !important; }
 .identidade { grid-template-columns: auto 1fr; }
 .identidade__visual, .retrato--ficha { width: 22mm; height: 22mm; }

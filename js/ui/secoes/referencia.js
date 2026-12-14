@@ -19,6 +19,7 @@ export const SECOES_REFERENCIA = [
   { id: 'mundo', titulo: 'Mundo', icone: 'referencia' },
   { id: 'mesa', titulo: 'Regras da mesa', icone: 'diario' },
 ];
+export const subsecoes = SECOES_REFERENCIA.map(({ id, titulo }) => ({ id, titulo }));
 
 /** Texto para busca: minúsculo e sem acentos. */
 export function normalizar(texto) {
@@ -37,7 +38,7 @@ function tabela(cabecalhos, linhas) {
 }
 
 function secao(s, corpo) {
-  return `<section class="cartao ref-secao" id="ref-${s.id}" data-sec="${s.id}">
+  return `<section class="cartao ref-secao" id="ref-${s.id}" data-sec="${s.id}" data-subsecao="${s.id}">
     <div class="ref-secao__titulo"><h2>${icone(s.icone)} ${escapar(s.titulo)}</h2>
       <button type="button" class="icone ref-copiar" data-acao="copiar-link" data-sec="${s.id}"
         aria-label="Copiar link para ${escapar(s.titulo)}" title="Copiar link desta seção">${icone('link')}</button></div>
