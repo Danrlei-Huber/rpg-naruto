@@ -5,3 +5,7 @@ node_modules/
 # Fontes das regras (ficam só na máquina local)
 *.docx
 *.xlsx
+
+# Capturas de tela soltas na raiz (as imagens do site ficam em assets/)
+/*.png
+/*.jpg
