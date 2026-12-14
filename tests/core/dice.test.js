@@ -44,23 +44,23 @@ test('estado que não penaliza o atributo não muda nada', () => {
   assert.equal(r.sucesso, true);
 });
 
-test('vantagem (Preservado) rola 2d20 e fica com o menor', () => {
-  const r = rolarTeste({ atributo: 'taijutsu', valorAtributo: 8, estados: ['preservado'], rng: seq(0.7, 0.2) }); // 15, 5
+test('vantagem (Confiante) rola 2d20 e fica com o menor', () => {
+  const r = rolarTeste({ atributo: 'taijutsu', valorAtributo: 8, estados: ['confiante'], rng: seq(0.7, 0.2) }); // 15, 5
   assert.equal(r.dado, 'vantagem');
   assert.deepEqual(r.dados, [15, 5]);
   assert.equal(r.dadoEscolhido, 5);
   assert.equal(r.sucesso, true);
 });
 
-test('desvantagem (Exposto) rola 2d20 e fica com o maior', () => {
-  const r = rolarTeste({ atributo: 'taijutsu', valorAtributo: 8, estados: ['exposto'], rng: seq(0.7, 0.2) }); // 15, 5
+test('desvantagem (Cegueira) rola 2d20 e fica com o maior', () => {
+  const r = rolarTeste({ atributo: 'taijutsu', valorAtributo: 8, estados: ['cegueira'], rng: seq(0.7, 0.2) }); // 15, 5
   assert.equal(r.dado, 'desvantagem');
   assert.equal(r.dadoEscolhido, 15);
   assert.equal(r.sucesso, false);
 });
 
-test('Preservado + Exposto se anulam: 1d20 só', () => {
-  const r = rolarTeste({ atributo: 'taijutsu', valorAtributo: 8, estados: ['preservado', 'exposto'], rng: seq(0.2) });
+test('Confiante + Cegueira se anulam: 1d20 só', () => {
+  const r = rolarTeste({ atributo: 'taijutsu', valorAtributo: 8, estados: ['confiante', 'cegueira'], rng: seq(0.2) });
   assert.equal(r.dado, 'nenhum');
   assert.equal(r.dados.length, 1);
 });

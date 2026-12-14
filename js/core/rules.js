@@ -1,4 +1,4 @@
-import { obterEstado } from '../data/estados.js';
+import { obterEstado, REQUISITOS_CONFIANTE } from '../data/estados.js';
 import { obterClasse } from '../data/classes.js';
 import { obterCla } from '../data/clas.js';
 import { novaTecnica, ATRIBUTOS, RECURSOS } from './schema.js';
@@ -24,6 +24,8 @@ export function modificadorDeEstado(atributo, estadosIds) {
 
 export function vantagemDeEstado(estadosIds) {
   const tipos = new Set(estadosIds.map((id) => obterEstado(id)?.dado).filter(Boolean));
+  // Estratégia Forte + Fortalecido + Preservado = Confiante, mesmo sem marcar o estado.
+  if (REQUISITOS_CONFIANTE.every((id) => estadosIds.includes(id))) tipos.add('vantagem');
   if (tipos.has('vantagem') && tipos.has('desvantagem')) return 'nenhum';
   if (tipos.has('vantagem')) return 'vantagem';
   if (tipos.has('desvantagem')) return 'desvantagem';

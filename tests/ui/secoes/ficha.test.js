@@ -26,10 +26,10 @@ test('render tem campos ligados para nome, nível, classe, 7 atributos, 3 recurs
   assert.match(html, /data-bind="ataqueBasico"/);
 });
 
-test('render lista os 14 estados como checkboxes, marcando os ativos', () => {
+test('render lista os 15 estados como checkboxes, marcando os ativos', () => {
   const f = novaFicha({ estados: ['sangrando'] });
   const html = render(f, dados);
-  assert.equal((html.match(/data-estado="/g) ?? []).length, 14);
+  assert.equal((html.match(/data-estado="/g) ?? []).length, 15);
   assert.match(html, /data-estado="sangrando" checked/);
   assert.doesNotMatch(html, /data-estado="exausto" checked/);
 });

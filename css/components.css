@@ -83,6 +83,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .referencia summary { cursor: pointer; font-weight: 600; }
 .referencia table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .referencia th, .referencia td { text-align: left; padding: var(--espaco-1) var(--espaco-2); border-bottom: 1px solid var(--cor-borda); vertical-align: top; }
+.referencia h3 { margin: var(--espaco-3) 0 var(--espaco-1); font-size: 1rem; }
+.referencia td ol { margin: 0; padding-left: 1.2em; }
 
 /* Diálogo */
 dialog { border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie);

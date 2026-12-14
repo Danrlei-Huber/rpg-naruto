@@ -5,7 +5,7 @@ import { VILAS, obterVila } from '../../js/data/vilas.js';
 import { ESTADOS, obterEstado } from '../../js/data/estados.js';
 import { ELEMENTOS } from '../../js/data/elementos.js';
 import { RANKS } from '../../js/data/ranks.js';
-import { MATERIAIS } from '../../js/data/materiais.js';
+import { MATERIAIS, RANKS_MATERIAL, ARMAS_BASICAS } from '../../js/data/materiais.js';
 
 const ATRIBUTOS = ['ninjutsu', 'taijutsu', 'genjutsu', 'selamentos', 'destreza', 'percepcao', 'vigor'];
 const idsUnicos = (lista) => new Set(lista.map((x) => x.id)).size === lista.length;
@@ -33,10 +33,11 @@ test('há 8 vilas com ids únicos', () => {
   assert.equal(VILAS.length, 8);
   assert.ok(idsUnicos(VILAS));
   assert.equal(obterVila('konoha').pais, 'País do Fogo');
+  assert.equal(obterVila('tani').populacao, 90000);
 });
 
-test('há 14 estados; penalidades apontam para atributos válidos', () => {
-  assert.equal(ESTADOS.length, 14);
+test('há 15 estados; penalidades apontam para atributos válidos', () => {
+  assert.equal(ESTADOS.length, 15);
   assert.ok(idsUnicos(ESTADOS));
   for (const e of ESTADOS) {
     if (e.penalidade) {
@@ -46,13 +47,25 @@ test('há 14 estados; penalidades apontam para atributos válidos', () => {
     if (e.dado) assert.ok(['vantagem', 'desvantagem'].includes(e.dado), e.id);
   }
   assert.deepEqual(obterEstado('quebrado').penalidade, { atributos: ['genjutsu'], valor: 3 });
-  assert.deepEqual(obterEstado('cegueira').penalidade.atributos, ['percepcao', 'taijutsu', 'ninjutsu']);
-  assert.equal(obterEstado('exposto').dado, 'desvantagem');
-  assert.equal(obterEstado('preservado').dado, 'vantagem');
+  assert.equal(obterEstado('cegueira').dado, 'desvantagem');
+  assert.equal(obterEstado('confiante').dado, 'vantagem');
+  assert.equal(obterEstado('exposto').dado, undefined);
+  assert.equal(obterEstado('preservado').dado, undefined);
+  for (const e of ESTADOS) assert.ok(e.efeito && e.condicao, e.id);
 });
 
 test('elementos, ranks e materiais', () => {
   assert.deepEqual(ELEMENTOS.map((e) => e.id), ['suiton', 'doton', 'katon', 'futon', 'raiton', 'senjutsu']);
   assert.deepEqual(RANKS, ['D', 'C', 'B', 'A', 'S']);
-  assert.deepEqual(MATERIAIS.map((m) => m.rank), ['C', 'B', 'A', 'S']);
+  assert.deepEqual(RANKS_MATERIAL, ['D', 'C', 'B', 'A', 'S']);
+  assert.equal(MATERIAIS.length, 33);
+  const nomes = MATERIAIS.map((m) => m.nome);
+  assert.equal(new Set(nomes).size, nomes.length);
+  for (const m of MATERIAIS) {
+    assert.ok(RANKS_MATERIAL.includes(m.rank), m.nome);
+    const esperado = { D: 0, C: 0, B: 1, A: 2, S: 3 }[m.rank];
+    assert.equal(m.propriedades.length, esperado, m.nome);
+  }
+  assert.equal(MATERIAIS.find((m) => m.nome === 'Chumbo').bonus, 12);
+  assert.deepEqual(ARMAS_BASICAS.map((a) => [a.nome, a.dano]), [['Shurikens', 3], ['Kunais', 6], ['Agulhas', 4]]);
 });

@@ -37,7 +37,7 @@ export function render(ficha, dados) {
   const estados = dados.ESTADOS.map((e) => `
     <label class="estado" title="${escapar(e.descricao)}">
       <input type="checkbox" data-estado="${e.id}"${ficha.estados.includes(e.id) ? ' checked' : ''}>
-      <span>${escapar(e.nome)}<small>${escapar(e.descricao)}</small></span>
+      <span>${escapar(e.nome)}<small>${escapar(e.efeito)}</small></span>
     </label>`).join('');
 
   return `

@@ -1,41 +1,59 @@
-// Transcrito de sistema-rpg.txt, seção "ESTADOS".
-// penalidade: "+3 na rolagem" soma 3 ao dado (piora, pois o alvo é rolar baixo).
-// dado: Preservado = vantagem (2d20, menor); Exposto = desvantagem (2d20, maior).
+// Transcrito de SISTEMA_NARUTO_YEARS_OF_THE_ASHES_ABNT.docx (1ª edição aprimorada), seção "ESTADOS".
+// penalidade: "+3 na rolagem" soma 3 ao dado nos testes (piora, pois o alvo é rolar baixo).
+//   Em combate contra um alvo o efeito vira -3 na rolagem contra o inimigo (descrito no texto).
+// dado: Confiante = vantagem (2d20, fica com o melhor); Cegueira = desvantagem (2d20, fica com o pior).
+// Preservado (-50% de dano) e Exposto (+50% de dano) mexem no dano, não no dado.
 export const ESTADOS = [
-  { id: 'saudavel', nome: 'Saudável',
-    descricao: 'Seu ninja está bem, a saúde está boa e não tem nada afetando o mental dele.' },
+  { id: 'saudavel', nome: 'Saudável', efeito: '—',
+    condicao: 'Seu ninja está bem, a saúde está boa e não tem nada afetando o mental dele.' },
   { id: 'quebrado', nome: 'Quebrado',
-    descricao: 'O seu ninja está com o mental afetado e não consegue tomar as decisões. (+3 na rolagem em genjutsu)',
+    efeito: '+3 em todas as rolagens que envolvam pensar, quando não for combate e for algo apenas introspectivo. Em combate, lutando com o mental quebrado, o debuff é de -3 nas rolagens contra o inimigo.',
+    condicao: 'O mental de seu ninja está afetado.',
     penalidade: { atributos: ['genjutsu'], valor: 3 } },
   { id: 'fragilizado', nome: 'Fragilizado',
-    descricao: 'O seu ninja está ferido e não consegue usar um de seus membros em combate. (+3 na rolagem de ninjutsu e taijutsu)',
+    efeito: '+3 na rolagem de ninjutsu e taijutsu quando não for para acertar um alvo. Contra um alvo, o debuff é de -3 na rolagem desses atributos.',
+    condicao: 'O seu ninja sofreu um ataque poderoso.',
     penalidade: { atributos: ['ninjutsu', 'taijutsu'], valor: 3 } },
   { id: 'sangrando', nome: 'Sangrando',
-    descricao: 'O seu ninja está sangrando e isso atrapalha ele de agir em combate. (Perde 1 de vida por turno dependendo do tamanho do sangramento)' },
-  { id: 'exausto', nome: 'Exausto',
-    descricao: 'O seu ninja precisa descansar, ele vai desmaiar no número de turnos de 1d6 no dado.' },
+    efeito: 'Perde 3 de vida e 2 de estamina por turno, dependendo do tamanho do sangramento. Médio: não pode usar taijutsu de rank A e S. Grande: não pode usar ninjutsu de rank A e S. O mestre define o sangramento quando o ataque vem de arma cortante ou perfurante (espadas, kunais).',
+    condicao: 'Seu ninja sofreu um ataque cortante ou perfurante.' },
+  { id: 'exausto', nome: 'Exausto', efeito: 'Desmaia em até 1d6 turnos.',
+    condicao: 'A estamina de seu ninja acabou (chegou a zero).' },
   { id: 'cegueira', nome: 'Cegueira',
-    descricao: 'O seu ninja não está enxergando o cenário. (+3 na rolagem de percepção, taijutsu e ninjutsu)',
-    penalidade: { atributos: ['percepcao', 'taijutsu', 'ninjutsu'], valor: 3 } },
-  { id: 'exposto', nome: 'Exposto',
-    descricao: 'O seu ninja está em uma posição péssima em combate. (Desvantagem no dado: role 2 vezes e pegue o pior resultado)',
+    efeito: 'Desvantagem nos rolls: role o dado 2 vezes e fique com o pior resultado. O mestre define quando uma ação no RP obstruiu ou removeu a visão do personagem.',
+    condicao: 'Algo atrapalha seu ninja de ver.',
     dado: 'desvantagem' },
+  { id: 'exposto', nome: 'Exposto', efeito: 'Leva +50% de dano do oponente.',
+    condicao: 'Seu ninja está mal posicionado no grid do mapa.' },
   { id: 'estrategia-falha', nome: 'Estratégia Falha',
-    descricao: 'O seu ninja foi completamente lido em combate e o adversário sabe como ele se movimenta. (Todos os ataques do oponente causam danos dobrados no seu ninja)' },
-  { id: 'resistencia', nome: 'Resistência',
-    descricao: 'O seu ninja consegue aguentar 1 hit no turno sem perder vida.' },
+    efeito: 'Mesmo que você vença na rolagem, algo negativo acontece com seu ninja no turno (definido pelo mestre).',
+    condicao: 'Depois de 5 turnos de combate, o oponente pode rolar 1d20 para notar seu padrão: precisa tirar 10 ou mais se você não se defender, ou mais que você se defender. Só é removido se você fizer o mesmo com ele e vencer ou empatar. Pode ser tentado de novo a cada 5 turnos.' },
+  { id: 'resistencia', nome: 'Resistência', efeito: 'O seu ninja consegue aguentar 1 hit no turno sem perder vida.',
+    condicao: 'Usar um manto de Bijuu, ter uma transformação que faça isso, usar um jutsu que dê esse poder ou ser de algum clã específico.' },
   { id: 'estrategia-forte', nome: 'Estratégia Forte',
-    descricao: 'Ao ler o ninja adversário, você consegue fazer uma estratégia para combatê-lo. (Todos os seus ataques no alvo dão o dobro de dano)' },
+    efeito: 'Mesmo que você perca a rolagem, algo negativo acontece com seu oponente no turno (definido pelo mestre).',
+    condicao: 'Depois de 5 turnos de combate, você pode rolar 1d20 para notar o padrão adversário: precisa tirar 10 ou mais se ele não se defender, ou mais que ele se defender. Só é removido se o oponente fizer o mesmo com você e vencer ou empatar. Pode ser tentado de novo a cada 5 turnos.' },
   { id: 'fortalecido', nome: 'Fortalecido',
-    descricao: 'O seu ninja ficou mais forte. (+3 na habilidade onde ele foi fortalecido — aplique manualmente no atributo)' },
+    efeito: '+3 temporário no atributo onde foi fortalecido (aplique manualmente no atributo).',
+    condicao: 'Seu ninja recebeu algum recurso, jutsu, energia ou incentivo que o fortaleceu.' },
   { id: 'regeneracao', nome: 'Regeneração',
-    descricao: 'O seu ninja consegue se regenerar em combate. (+1 de vida ou mais dependendo da forma que ele está se recuperando)' },
+    efeito: 'Ganha 3 de vida por turno; dependendo da recuperação, pode ganhar mais.',
+    condicao: 'Está com uma pedra de Gelel, usou ninjutsu médico ou um jutsu que dá esse estado, está com manto de bijuu ou pertence a um clã específico.' },
   { id: 'recuperacao-chakra', nome: 'Recuperação de Chakra',
-    descricao: 'O seu ninja começa a regenerar chakra em combate. (+1 de chakra por turno; ninjas mais experientes podem receber mais)' },
-  { id: 'preservado', nome: 'Preservado',
-    descricao: 'Seu ninja está lutando com segurança. (Vantagem no dado: role duas vezes e pegue o melhor resultado)',
+    efeito: 'Ganha 3 de chakra por turno; ninjas mais experientes podem receber mais.',
+    condicao: 'Aprendeu a meditação de recuperação de chakra para não ter que dormir para regenerar o chakra.' },
+  { id: 'preservado', nome: 'Preservado', efeito: 'Seu ninja recebe -50% de dano.',
+    condicao: 'Seu ninja está lutando com segurança.' },
+  { id: 'confiante', nome: 'Confiante',
+    efeito: 'Vantagem nos rolls: role o dado 2 vezes e fique com o melhor resultado.',
+    condicao: 'Seu ninja está com Estratégia Forte, Fortalecido e Preservado ao mesmo tempo.',
     dado: 'vantagem' },
 ];
+
+// Estados que, juntos, dão Confiante automaticamente.
+export const REQUISITOS_CONFIANTE = ['estrategia-forte', 'fortalecido', 'preservado'];
+
+for (const e of ESTADOS) e.descricao = `${e.efeito === '—' ? '' : `${e.efeito} `}(${e.condicao})`.trim();
 
 export function obterEstado(id) {
   return ESTADOS.find((e) => e.id === id);

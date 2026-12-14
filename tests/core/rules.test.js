@@ -9,16 +9,23 @@ import { novaFicha } from '../../js/core/schema.js';
 test('modificadorDeEstado soma +3 por estado que penaliza o atributo', () => {
   assert.deepEqual(modificadorDeEstado('genjutsu', []), { total: 0, estados: [] });
   assert.deepEqual(modificadorDeEstado('genjutsu', ['quebrado']), { total: 3, estados: ['quebrado'] });
-  assert.deepEqual(modificadorDeEstado('taijutsu', ['fragilizado', 'cegueira']), { total: 6, estados: ['fragilizado', 'cegueira'] });
+  assert.deepEqual(modificadorDeEstado('taijutsu', ['fragilizado', 'cegueira']), { total: 3, estados: ['fragilizado'] });
   assert.deepEqual(modificadorDeEstado('vigor', ['fragilizado', 'cegueira', 'quebrado']), { total: 0, estados: [] });
   assert.deepEqual(modificadorDeEstado('ninjutsu', ['id-inexistente']), { total: 0, estados: [] });
 });
 
-test('vantagemDeEstado: preservado = vantagem, exposto = desvantagem, ambos se anulam', () => {
+test('vantagemDeEstado: confiante = vantagem, cegueira = desvantagem, ambos se anulam', () => {
   assert.equal(vantagemDeEstado([]), 'nenhum');
-  assert.equal(vantagemDeEstado(['preservado']), 'vantagem');
-  assert.equal(vantagemDeEstado(['exposto', 'sangrando']), 'desvantagem');
-  assert.equal(vantagemDeEstado(['preservado', 'exposto']), 'nenhum');
+  assert.equal(vantagemDeEstado(['confiante']), 'vantagem');
+  assert.equal(vantagemDeEstado(['cegueira', 'sangrando']), 'desvantagem');
+  assert.equal(vantagemDeEstado(['confiante', 'cegueira']), 'nenhum');
+  assert.equal(vantagemDeEstado(['preservado']), 'nenhum');
+  assert.equal(vantagemDeEstado(['exposto']), 'nenhum');
+});
+
+test('vantagemDeEstado: Estratégia Forte + Fortalecido + Preservado dão Confiante', () => {
+  assert.equal(vantagemDeEstado(['estrategia-forte', 'fortalecido', 'preservado']), 'vantagem');
+  assert.equal(vantagemDeEstado(['estrategia-forte', 'fortalecido']), 'nenhum');
 });
 
 test('aplicarClasse preenche atributos, recursos e ataque básico e não muta a entrada', () => {

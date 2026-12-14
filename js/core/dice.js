@@ -6,7 +6,7 @@ export function rolarDado(faces, rng = Math.random) {
 
 /**
  * Regra do sistema: rola 1d20; sucesso se o resultado for ≤ ao valor do atributo.
- * Estados com penalidade somam +3 ao dado. Preservado/Exposto rolam 2d20 (menor/maior).
+ * Estados com penalidade somam +3 ao dado. Confiante (vantagem) e Cegueira (desvantagem) rolam 2d20 e ficam com o menor/maior.
  */
 export function rolarTeste({ atributo, valorAtributo, estados = [], rng = Math.random }) {
   const dado = vantagemDeEstado(estados);

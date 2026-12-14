@@ -59,5 +59,5 @@ test('CLA_LIVRE existe e não está na lista', () => {
 
 test('índice de dados reexporta tudo', () => {
   assert.deepEqual(Object.keys(dados).sort(),
-    ['CLASSES', 'CLAS', 'CLA_LIVRE', 'ELEMENTOS', 'ESTADOS', 'MATERIAIS', 'RANKS', 'VILAS'].sort());
+    ['CLASSES', 'CLAS', 'CLA_LIVRE', 'ELEMENTOS', 'ESTADOS', 'MATERIAIS', 'RANKS_MATERIAL', 'ARMAS_BASICAS', 'RANKS', 'VILAS'].sort());
 });
