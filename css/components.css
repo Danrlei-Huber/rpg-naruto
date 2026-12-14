@@ -1,10 +1,11 @@
 /* Abas */
 .abas { display: flex; gap: var(--espaco-1); overflow-x: auto; overflow-y: hidden; padding: var(--espaco-2) var(--espaco-4) 0;
-  background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
+  background: color-mix(in srgb, var(--cor-superficie) 86%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cor-borda); }
 .aba { display: inline-flex; align-items: center; gap: var(--espaco-2); flex: 0 0 auto; padding: var(--espaco-2) var(--espaco-4); border: 1px solid transparent; border-bottom: none;
   border-radius: var(--raio) var(--raio) 0 0; background: transparent; color: var(--cor-texto-fraco); cursor: pointer; }
 .aba:hover { color: var(--cor-texto); }
-.aba[aria-selected="true"] { background: var(--cor-fundo); color: var(--cor-destaque); border-color: var(--cor-borda);
+.aba[aria-selected="true"] { background: var(--cor-superficie); color: var(--cor-destaque); border-color: var(--cor-borda);
   margin-bottom: -1px; }
 
 /* Botões */

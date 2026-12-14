@@ -24,3 +24,4 @@ textarea { min-height: 0; }
 .fx { display: none !important; }
 * { animation: none !important; }
 .tecnica__icone { border-color: #000; color: #000 !important; background: none; }
+body::before { display: none; }

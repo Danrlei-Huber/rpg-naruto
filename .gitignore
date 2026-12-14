@@ -9,3 +9,6 @@ node_modules/
 # Capturas de tela soltas na raiz (as imagens do site ficam em assets/)
 /*.png
 /*.jpg
+
+# Originais dos papéis de parede (o site usa as versões leves de assets/fundos/)
+assets/wall/
