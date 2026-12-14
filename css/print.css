@@ -10,8 +10,10 @@ input, select, textarea { border: none; border-bottom: 1px solid #999; backgroun
 textarea { min-height: 0; }
 .barra { border: 1px solid #000; }
 .barra__preenchido { background: #000 !important; }
-.estado:not(:has(input:checked)) { display: none; }
-.estado input { display: none; }
+.estado:not(:has(input:checked)), .estados__grupo:not(:has(input:checked)), .painel-estados > .ajuda { display: none; }
+.estado, .saude { border: 1px solid #999; background: none !important; box-shadow: none !important; }
+.estado__selo { background: none !important; color: #000 !important; border-color: #000 !important; }
+.estado__marca { display: none; }
 .grade--2 { grid-template-columns: 1fr 1fr; }
 .ico { color: #000 !important; }
 .cabecalho { background-image: none; }

@@ -38,15 +38,29 @@ export function render(ficha, dados) {
     </div>`).join('');
 
   const saudavel = estaSaudavel(ficha.estados);
-  const estados = dados.ESTADOS.map((e) => {
-    const marcado = e.automatico ? saudavel : ficha.estados.includes(e.id);
-    const resumo = e.automatico ? 'Automático: sem estados negativos. Clique para limpá-los.' : e.efeito;
-    return `
-    <label class="estado${e.negativo ? ' estado--negativo' : ''}" title="${escapar(e.descricao)}">
-      <input type="checkbox" data-estado="${e.id}"${marcado ? ' checked' : ''}${e.automatico && marcado ? ' disabled' : ''}>
-      <span>${icone(e.id, { classe: 'estado__ico' })}${escapar(e.nome)}<small>${escapar(resumo)}</small></span>
+  const cartao = (e) => `
+    <label class="estado ${e.negativo ? 'estado--negativo' : 'estado--positivo'}" title="${escapar(e.descricao)}">
+      <input type="checkbox" class="estado__caixa" data-estado="${e.id}"${ficha.estados.includes(e.id) ? ' checked' : ''}>
+      <span class="estado__selo">${icone(e.id)}</span>
+      <span class="estado__texto"><strong>${escapar(e.nome)}</strong><small>${escapar(e.resumo)}</small></span>
+      <span class="estado__marca" aria-hidden="true">${icone('saudavel')}</span>
     </label>`;
-  }).join('');
+  const grupo = (titulo, lista) => `
+    <div class="estados__grupo"><h3 class="estados__titulo">${titulo}</h3>
+      <div class="estados">${lista.map(cartao).join('')}</div></div>`;
+  const s = dados.ESTADOS.find((e) => e.automatico);
+  const faixaSaudavel = `
+    <label class="saude${saudavel ? ' saude--ok' : ''}" title="${escapar(s.descricao)}">
+      <input type="checkbox" class="estado__caixa" data-estado="${s.id}"${saudavel ? ' checked disabled' : ''}>
+      <span class="estado__selo">${icone(s.id)}</span>
+      <span class="estado__texto"><strong>${escapar(s.nome)}</strong>
+        <small class="saude__ok">Nenhum estado negativo ativo.</small>
+        <small class="saude__nao">Há estados negativos. Clique aqui para limpá-los.</small></span>
+    </label>`;
+  const estados = `${faixaSaudavel}
+    ${grupo('Negativos', dados.ESTADOS.filter((e) => e.negativo))}
+    ${grupo('Positivos', dados.ESTADOS.filter((e) => !e.negativo && !e.automatico))}
+    <p class="ajuda">Passe o mouse sobre um estado para ver a regra completa; todas estão na aba Referência.</p>`;
 
   const vila = vilaDoPersonagem(ficha);
   return `
@@ -70,7 +84,7 @@ export function render(ficha, dados) {
       <section class="cartao"><h2>Atributos</h2>${atributos}</section>
       <section class="cartao"><h2>Recursos</h2>${recursos}</section>
     </div>
-    <section class="cartao"><h2>Estado</h2><div class="estados">${estados}</div></section>
+    <section class="cartao painel-estados"><h2>Estado</h2>${estados}</section>
   </div>`;
 }
 
@@ -168,6 +182,7 @@ function sincronizarEstados(root, ficha) {
     cb.checked = automatico ? saudavel : ficha.estados.includes(cb.dataset.estado);
     cb.disabled = automatico && saudavel;
   }
+  root.querySelector('.saude')?.classList.toggle('saude--ok', saudavel);
 }
 
 function atualizarRecurso(root, ficha, r, origem = null) {

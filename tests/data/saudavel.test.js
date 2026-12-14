@@ -29,9 +29,16 @@ test('ficha nova aparece Saudável (marcado e travado); com negativo, desmarcado
   assert.match(html, /data-estado="saudavel" checked disabled/);
   html = render(novaFicha({ estados: ['cegueira'] }), dados);
   assert.match(html, /data-estado="saudavel">/);
-  assert.match(html, /estado estado--negativo"[^>]*>\s*<input type="checkbox" data-estado="cegueira" checked/);
+  assert.match(html, /estado estado--negativo"[^>]*>\s*<input type="checkbox" class="estado__caixa" data-estado="cegueira" checked/);
 });
 
 test('fichas antigas com "saudavel" guardado são limpas na importação', () => {
   assert.deepEqual(migrar({ versao: 1, nome: 'a', atributos: {}, estados: ['saudavel', 'exposto'] }).estados, ['exposto']);
+});
+
+test('todo estado tem resumo curto para o cartão', () => {
+  for (const id of ['saudavel', ...ESTADOS_NEGATIVOS, 'fortalecido', 'confiante']) {
+    const r = obterEstado(id).resumo;
+    assert.ok(r && r.length <= 45, `${id}: ${r}`);
+  }
 });
