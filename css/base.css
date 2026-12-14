@@ -11,6 +11,9 @@
   --cor-vida: #d9534f;
   --cor-chakra: #4a90e2;
   --cor-estamina: #5cb85c;
+  /* Paleta dos elementos */
+  --cor-katon: #f0643c; --cor-suiton: #4a9fe2; --cor-futon: #7fd4a8;
+  --cor-doton: #b8875a; --cor-raiton: #f2c230; --cor-senjutsu: #a77ee8;
   --raio: 10px;
   --espaco-1: 4px; --espaco-2: 8px; --espaco-3: 12px; --espaco-4: 16px; --espaco-6: 24px;
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -21,6 +24,7 @@
     --cor-fundo: #f5f3ef; --cor-superficie: #ffffff; --cor-superficie-2: #f0ede7;
     --cor-borda: #d8d3ca; --cor-texto: #1e1e1e; --cor-texto-fraco: #5f6572;
     --cor-destaque: #d9741a; --cor-destaque-texto: #fff; --sombra: 0 1px 2px rgba(0,0,0,.08);
+    --cor-futon: #2f9e6a; --cor-raiton: #c99400; --cor-doton: #8a5a2e;
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -42,6 +46,9 @@ textarea { min-height: 120px; resize: vertical; }
 input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
   outline: 2px solid var(--cor-destaque); outline-offset: 1px;
 }
+.ico { width: 1.15em; height: 1.15em; flex: 0 0 auto; vertical-align: -.2em; }
+button .ico { margin-right: var(--espaco-1); }
+button.icone .ico { margin: 0; width: 1.25em; height: 1.25em; }
 .visualmente-oculto {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
@@ -49,8 +56,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center;
   padding: var(--espaco-3) var(--espaco-4); background: var(--cor-superficie);
   border-bottom: 1px solid var(--cor-borda);
+  background-image: url("../assets/padrao-nuvens.svg"); background-size: 160px 80px;
 }
-.cabecalho__titulo { font-size: 1.25rem; margin: 0; }
+.cabecalho__titulo { font-size: 1.25rem; margin: 0; display: flex; align-items: center; gap: var(--espaco-2); }
+.ico--marca { width: 1.4em; height: 1.4em; color: var(--cor-destaque); }
 .cabecalho__titulo span { color: var(--cor-destaque); }
 .cabecalho__fichas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; margin-left: auto; }
 .cabecalho__fichas select { width: auto; min-width: 160px; }

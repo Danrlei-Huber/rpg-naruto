@@ -1,7 +1,7 @@
 /* Abas */
 .abas { display: flex; gap: var(--espaco-1); overflow-x: auto; padding: var(--espaco-2) var(--espaco-4) 0;
   background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
-.aba { flex: 0 0 auto; padding: var(--espaco-2) var(--espaco-4); border: 1px solid transparent; border-bottom: none;
+.aba { display: inline-flex; align-items: center; gap: var(--espaco-2); flex: 0 0 auto; padding: var(--espaco-2) var(--espaco-4); border: 1px solid transparent; border-bottom: none;
   border-radius: var(--raio) var(--raio) 0 0; background: transparent; color: var(--cor-texto-fraco); cursor: pointer; }
 .aba:hover { color: var(--cor-texto); }
 .aba[aria-selected="true"] { background: var(--cor-fundo); color: var(--cor-destaque); border-color: var(--cor-borda);
@@ -35,7 +35,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .atributo { display: grid; grid-template-columns: 1fr 64px auto auto; align-items: center; gap: var(--espaco-2);
   padding: var(--espaco-2) 0; border-bottom: 1px solid var(--cor-borda); }
 .atributo:last-child { border-bottom: none; }
-.atributo__nome { font-weight: 600; }
+.atributo__nome { font-weight: 600; display: flex; align-items: center; gap: var(--espaco-2); color: var(--cor-texto); }
+.atributo__nome .ico { color: var(--cor-destaque); }
 .atributo__max { color: var(--cor-texto-fraco); }
 .atributo input { text-align: center; }
 
@@ -43,7 +44,10 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .recurso { display: grid; gap: var(--espaco-2); padding: var(--espaco-3) 0; border-bottom: 1px solid var(--cor-borda); }
 .recurso:last-child { border-bottom: none; }
 .recurso__topo { display: flex; justify-content: space-between; align-items: baseline; }
-.recurso__nome { font-weight: 600; }
+.recurso__nome { font-weight: 600; display: flex; align-items: center; gap: var(--espaco-2); }
+.recurso__nome--vida .ico { color: var(--cor-vida); }
+.recurso__nome--chakra .ico { color: var(--cor-chakra); }
+.recurso__nome--estamina .ico { color: var(--cor-estamina); }
 .recurso__controles { display: grid; grid-template-columns: auto 72px auto 24px 72px; align-items: center; gap: var(--espaco-2); }
 .recurso__controles input { text-align: center; }
 .recurso__sep { text-align: center; color: var(--cor-texto-fraco); }
@@ -60,6 +64,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .estado:has(input:checked) { border-color: var(--cor-destaque); background: color-mix(in srgb, var(--cor-destaque) 12%, transparent); }
 .estado input { margin-top: 4px; }
 .estado small { display: block; color: var(--cor-texto-fraco); }
+.estado__ico { margin-right: var(--espaco-1); color: var(--cor-texto-fraco); }
+.estado:has(input:checked) .estado__ico { color: var(--cor-destaque); }
 
 /* Listas (técnicas, mochilas, missões) */
 .lista { display: grid; gap: var(--espaco-3); }
@@ -76,7 +82,11 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .elementos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
 .elemento { display: flex; gap: var(--espaco-1); align-items: center; padding: var(--espaco-1) var(--espaco-3);
   border: 1px solid var(--cor-borda); border-radius: 999px; cursor: pointer; }
-.elemento:has(input:checked) { border-color: var(--cor-destaque); color: var(--cor-destaque); }
+.elemento .ico { color: var(--cor-el); }
+.elemento:has(input:checked) { border-color: var(--cor-el); color: var(--cor-el); background: color-mix(in srgb, var(--cor-el) 12%, transparent); }
+.elemento--katon { --cor-el: var(--cor-katon); } .elemento--suiton { --cor-el: var(--cor-suiton); }
+.elemento--futon { --cor-el: var(--cor-futon); } .elemento--doton { --cor-el: var(--cor-doton); }
+.elemento--raiton { --cor-el: var(--cor-raiton); } .elemento--senjutsu { --cor-el: var(--cor-senjutsu); }
 
 /* Referência */
 .referencia details { border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: var(--espaco-2) var(--espaco-3); }

@@ -13,3 +13,5 @@ textarea { min-height: 0; }
 .estado:not(:has(input:checked)) { display: none; }
 .estado input { display: none; }
 .grade--2 { grid-template-columns: 1fr 1fr; }
+.ico { color: #000 !important; }
+.cabecalho { background-image: none; }

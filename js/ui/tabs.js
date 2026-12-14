@@ -1,10 +1,12 @@
+import { icone } from './icones.js';
+
 export const CHAVE_ABA = 'naruto-rpg:aba';
 
 export function montarAbas(nav, secoes, { aoTrocar, storage = globalThis.localStorage }) {
   let atual = null;
 
   nav.innerHTML = secoes.map((s) =>
-    `<button type="button" class="aba" role="tab" data-aba="${s.id}" aria-selected="false">${s.titulo}</button>`,
+    `<button type="button" class="aba" role="tab" data-aba="${s.id}" aria-selected="false">${icone(s.id)}<span>${s.titulo}</span></button>`,
   ).join('');
 
   function ativar(id) {

@@ -2,6 +2,7 @@ import { ATRIBUTOS, RECURSOS, ROTULOS_ATRIBUTO, ROTULOS_RECURSO } from '../../co
 import { aplicarClasse, limitar, normalizarRecursos } from '../../core/rules.js';
 import { rolarTeste } from '../../core/dice.js';
 import { escapar, opcoes } from '../html.js';
+import { icone } from '../icones.js';
 
 export const id = 'ficha';
 export const titulo = 'Ficha';
@@ -14,16 +15,16 @@ function porcentagem(rec) {
 export function render(ficha, dados) {
   const atributos = ATRIBUTOS.map((a) => `
     <div class="atributo">
-      <label class="atributo__nome" for="atr-${a}">${ROTULOS_ATRIBUTO[a]}</label>
+      <label class="atributo__nome" for="atr-${a}">${icone(a)}${ROTULOS_ATRIBUTO[a]}</label>
       <input id="atr-${a}" type="number" data-bind="atributos.${a}" min="0" max="20">
       <span class="atributo__max">/20</span>
       <button type="button" class="icone" title="Rolar d20 de ${ROTULOS_ATRIBUTO[a]}" aria-label="Rolar ${ROTULOS_ATRIBUTO[a]}"
-        data-acao="rolar" data-atributo="${a}">🎲</button>
+        data-acao="rolar" data-atributo="${a}">${icone('dado')}</button>
     </div>`).join('');
 
   const recursos = RECURSOS.map((r) => `
     <div class="recurso">
-      <div class="recurso__topo"><span class="recurso__nome">${ROTULOS_RECURSO[r]}</span></div>
+      <div class="recurso__topo"><span class="recurso__nome recurso__nome--${r}">${icone(r)}${ROTULOS_RECURSO[r]}</span></div>
       <div class="barra barra--${r}"><div class="barra__preenchido" data-barra="${r}" style="width:${porcentagem(ficha.recursos[r])}%"></div></div>
       <div class="recurso__controles">
         <button type="button" class="icone" aria-label="Diminuir ${ROTULOS_RECURSO[r]}" data-acao="rec-menos" data-recurso="${r}">−</button>
@@ -37,7 +38,7 @@ export function render(ficha, dados) {
   const estados = dados.ESTADOS.map((e) => `
     <label class="estado" title="${escapar(e.descricao)}">
       <input type="checkbox" data-estado="${e.id}"${ficha.estados.includes(e.id) ? ' checked' : ''}>
-      <span>${escapar(e.nome)}<small>${escapar(e.efeito)}</small></span>
+      <span>${icone(e.id, { classe: 'estado__ico' })}${escapar(e.nome)}<small>${escapar(e.efeito)}</small></span>
     </label>`).join('');
 
   return `
@@ -51,7 +52,7 @@ export function render(ficha, dados) {
         <div class="campo"><label>&nbsp;</label><button type="button" data-acao="aplicar-classe">Aplicar base da classe</button></div>
         <div class="campo"><label for="ataque">Ataque básico</label><input id="ataque" type="number" min="0" data-bind="ataqueBasico"></div>
       </div>
-      <p class="ajuda">Teste: role 1d20 no botão 🎲; sucesso se o resultado for menor ou igual ao atributo.</p>
+      <p class="ajuda">Teste: role 1d20 no botão do dado; sucesso se o resultado for menor ou igual ao atributo.</p>
     </section>
     <div class="grade--2 grade">
       <section class="cartao"><h2>Atributos</h2>${atributos}</section>

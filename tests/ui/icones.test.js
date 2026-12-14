@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { icone } from '../../js/ui/icones.js';
+import { novaFicha, novaTecnica } from '../../js/core/schema.js';
+import { dados } from '../../js/data/index.js';
+import * as ficha from '../../js/ui/secoes/ficha.js';
+import * as perfil from '../../js/ui/secoes/perfil.js';
+import * as inventario from '../../js/ui/secoes/inventario.js';
+import * as progresso from '../../js/ui/secoes/progresso.js';
+import * as tecnicas from '../../js/ui/secoes/tecnicas.js';
+import * as diario from '../../js/ui/secoes/diario.js';
+import * as referencia from '../../js/ui/secoes/referencia.js';
+
+const sprite = readFileSync(new URL('../../assets/icones.svg', import.meta.url), 'utf8');
+const idsNoSprite = new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]));
+const referencias = (html) => [...html.matchAll(/icones\.svg#([\w-]+)/g)].map((m) => m[1]);
+
+test('icone: decorativo por padrão, com rótulo quando pedido', () => {
+  assert.match(icone('vida'), /aria-hidden="true"/);
+  assert.match(icone('vida'), /#i-vida"/);
+  assert.match(icone('dado', { rotulo: 'Rolar' }), /role="img" aria-label="Rolar"/);
+});
+
+test('todo ícone referenciado pelas seções e pelo index.html existe no sprite', () => {
+  const secoes = [ficha, perfil, inventario, progresso, tecnicas, diario, referencia];
+  const f = novaFicha({ estados: dados.ESTADOS.map((e) => e.id) });
+  f.tecnicas = ['ninjutsu', 'taijutsu', 'genjutsu', 'arma'].map((tipo) => novaTecnica({ tipo }));
+  const htmls = [...secoes.map((s) => s.render(f, dados)), readFileSync(new URL('../../index.html', import.meta.url), 'utf8')];
+  const usados = new Set([
+    ...htmls.flatMap(referencias),
+    ...secoes.map((s) => `i-${s.id}`), // ícones das abas
+  ]);
+  assert.ok(usados.size > 30, `poucos ícones usados: ${usados.size}`);
+  for (const id of usados) assert.ok(idsNoSprite.has(id), `ícone ausente no sprite: ${id}`);
+});
+
+test('sprite cobre atributos, recursos, elementos e estados', () => {
+  const nomes = ['ninjutsu', 'taijutsu', 'genjutsu', 'selamentos', 'destreza', 'percepcao', 'vigor',
+    'vida', 'chakra', 'estamina', ...dados.ELEMENTOS.map((e) => e.id), ...dados.ESTADOS.map((e) => e.id), 'arma', 'dado'];
+  for (const n of nomes) assert.ok(idsNoSprite.has(`i-${n}`), n);
+});

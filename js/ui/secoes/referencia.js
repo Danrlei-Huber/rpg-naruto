@@ -1,6 +1,7 @@
 import { ROTULOS_ATRIBUTO, ROTULOS_TIPO_TECNICA, ATRIBUTOS } from '../../core/schema.js';
 import { clasDaVila } from '../../data/clas.js';
 import { escapar } from '../html.js';
+import { icone } from '../icones.js';
 
 export const id = 'referencia';
 export const titulo = 'Referência';
@@ -52,7 +53,7 @@ function blocoClas(vila) {
 
 export function render(_ficha, dados) {
   const estados = tabela(['Estado', 'Efeito', 'Condição'], dados.ESTADOS.map((e) =>
-    [`<strong>${escapar(e.nome)}</strong>`, escapar(e.efeito), escapar(e.condicao)]));
+    [`${icone(e.id)} <strong>${escapar(e.nome)}</strong>`, escapar(e.efeito), escapar(e.condicao)]));
   const materiais = dados.RANKS_MATERIAL.map((rank) => {
     const itens = dados.MATERIAIS.filter((m) => m.rank === rank);
     const linhas = itens.map((m) => [`<strong>${escapar(m.nome)}</strong>`, `+${m.bonus}`,

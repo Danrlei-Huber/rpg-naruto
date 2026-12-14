@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Sprite de ícones da ficha. Desenhos originais, 24×24, traço em currentColor.
+       Uso: <svg class="ico"><use href="./assets/icones.svg#i-NOME"/></svg> -->
+
+  <!-- ===== Atributos ===== -->
+  <symbol id="i-ninjutsu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- espiral de chakra -->
+    <path d="M12 12a1.5 1.5 0 1 1 1.5 1.5A3.5 3.5 0 1 1 15.5 9 5.5 5.5 0 1 1 9 6.6 7.5 7.5 0 1 1 4.6 15"/>
+  </symbol>
+  <symbol id="i-taijutsu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- punho -->
+    <path d="M7 11V7.5a1.5 1.5 0 0 1 3 0V10M10 10V6.5a1.5 1.5 0 0 1 3 0V10M13 10V7a1.5 1.5 0 0 1 3 0v3M16 10V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2.5A1.5 1.5 0 0 1 7.5 11H10a2 2 0 0 1 0 4H8"/>
+  </symbol>
+  <symbol id="i-genjutsu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- olho com espiral -->
+    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+    <path d="M12 12a1 1 0 1 1 1 1 2.5 2.5 0 1 1 1.5-3.6"/>
+  </symbol>
+  <symbol id="i-selamentos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- etiqueta de selamento -->
+    <path d="M7 2h10v20l-5-3-5 3z"/>
+    <path d="M10 6h4M12 6v9M9.5 10h5M10 13.5l2 1.5 2-1.5"/>
+  </symbol>
+  <symbol id="i-destreza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- kunai -->
+    <path d="M20 4l-3 8-5 5-1.5-1.5L8 18l-2-2 2.5-2.5L7 12l5-5z"/>
+    <circle cx="4.5" cy="19.5" r="2"/>
+  </symbol>
+  <symbol id="i-percepcao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- olho -->
+    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+    <circle cx="12" cy="12" r="2.5"/>
+  </symbol>
+  <symbol id="i-vigor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- escudo com pulso -->
+    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
+    <path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5"/>
+  </symbol>
+
+  <!-- ===== Recursos ===== -->
+  <symbol id="i-vida" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 15.2 12 20 12 20z"/>
+  </symbol>
+  <symbol id="i-chakra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- gota com redemoinho -->
+    <path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/>
+    <path d="M12 15a1 1 0 1 1 1-1 2.5 2.5 0 1 1-3.8-2.1"/>
+  </symbol>
+  <symbol id="i-estamina" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- rajada de movimento -->
+    <path d="M13 3L6 13h5l-1 8 8-11h-5z"/>
+    <path d="M2 9h2M1.5 13H3M3 17h2"/>
+  </symbol>
+
+  <!-- ===== Elementos ===== -->
+  <symbol id="i-katon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22c-4 0-7-2.7-7-6.5 0-4.5 4-6 4-10.5 2.5 1.5 4 4 4 6 1-1 1.5-2.5 1.5-4 2.5 2 4.5 5 4.5 8.5 0 3.8-3 6.5-7 6.5z"/>
+    <path d="M12 22c-1.7 0-3-1.2-3-2.8 0-2 3-3.7 3-5.7 1.5 1.3 3 3.2 3 5.7 0 1.6-1.3 2.8-3 2.8z"/>
+  </symbol>
+  <symbol id="i-suiton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0c1.5-1.8 3.3-2.3 5-1.4"/>
+    <path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-3 5-1.5"/>
+    <path d="M2 19c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-3 5-1.5"/>
+  </symbol>
+  <symbol id="i-futon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 8h11a3 3 0 1 0-3-3"/>
+    <path d="M2 12h16a3 3 0 1 1-3 3"/>
+    <path d="M2 16h7a2.5 2.5 0 1 1-2.5 2.5"/>
+  </symbol>
+  <symbol id="i-doton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 20l6.5-11 4 6 3-4.5L22 20z"/>
+    <path d="M8.5 9l1.5 3.5M15.5 10.5l1 2.5"/>
+  </symbol>
+  <symbol id="i-raiton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2L5 13.5h6L9.5 22 19 9.5h-6z"/>
+  </symbol>
+  <symbol id="i-senjutsu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- olho do modo sábio: pupila horizontal -->
+    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+    <path d="M8.5 12h7"/>
+    <path d="M5 5l2 2M19 5l-2 2M12 2v2"/>
+  </symbol>
+
+  <!-- ===== Tipos de técnica ===== -->
+  <symbol id="i-arma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- shuriken -->
+    <path d="M12 2l2 7.5L22 12l-8 2.5L12 22l-2-7.5L2 12l8-2.5z"/>
+    <circle cx="12" cy="12" r="1.5"/>
+  </symbol>
+
+  <!-- ===== Estados ===== -->
+  <symbol id="i-saudavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>
+  </symbol>
+  <symbol id="i-quebrado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- cabeça rachada -->
+    <path d="M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3 6v4h10v-4c1.5-1 3-3 3-6a8 8 0 0 0-8-8z"/>
+    <path d="M12 3l-1.5 4 3 2.5-2.5 3 1.5 3"/>
+  </symbol>
+  <symbol id="i-fragilizado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- escudo rachado -->
+    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
+    <path d="M12 2l-1.5 6 3 3-2.5 4 1 7"/>
+  </symbol>
+  <symbol id="i-sangrando" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 2.5S4 8.5 4 12a5 5 0 0 0 10 0C14 8.5 9 2.5 9 2.5z"/>
+    <path d="M18 13s-2.5 3-2.5 4.8a2.5 2.5 0 0 0 5 0C20.5 16 18 13 18 13z"/>
+  </symbol>
+  <symbol id="i-exausto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8h6l-6 8h6M14 4h6l-6 7h6"/>
+    <path d="M14 17h4l-4 4h4"/>
+  </symbol>
+  <symbol id="i-cegueira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+    <path d="M4 4l16 16"/>
+  </symbol>
+  <symbol id="i-exposto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- mira -->
+    <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
+    <path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
+  </symbol>
+  <symbol id="i-estrategia-falha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- seta quebrada para baixo -->
+    <path d="M3 5l6 6 3-3 4 4"/><path d="M16 18l5 0 0-5M21 18l-3-3"/>
+  </symbol>
+  <symbol id="i-estrategia-forte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- seta subindo -->
+    <path d="M3 19l6-6 3 3 8-8"/><path d="M15 8h5v5"/>
+  </symbol>
+  <symbol id="i-resistencia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
+  </symbol>
+  <symbol id="i-fortalecido" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21V5M6 11l6-6 6 6"/><path d="M6 21h12"/>
+  </symbol>
+  <symbol id="i-regeneracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>
+  </symbol>
+  <symbol id="i-recuperacao-chakra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3v4.5h-4.5"/>
+    <path d="M12 9v6M9 12h6"/>
+  </symbol>
+  <symbol id="i-preservado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
+  </symbol>
+  <symbol id="i-confiante" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>
+  </symbol>
+
+  <!-- ===== Abas ===== -->
+  <symbol id="i-ficha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- pergaminho -->
+    <path d="M6 3h12v15a3 3 0 0 1-3 3H5a2 2 0 0 1-2-2v-1h12v1a2 2 0 0 0 2 2"/>
+    <path d="M6 3a2 2 0 0 0-2 2v13M9 8h6M9 12h6"/>
+  </symbol>
+  <symbol id="i-perfil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+  </symbol>
+  <symbol id="i-inventario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- bolsa ninja -->
+    <path d="M5 8h14l-1 12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/>
+    <path d="M9 8V6a3 3 0 0 1 6 0v2M5 12h14"/>
+  </symbol>
+  <symbol id="i-progresso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- degraus -->
+    <path d="M3 21h4v-5h5v-5h5V6h4"/><path d="M17 3h4v4"/>
+  </symbol>
+  <symbol id="i-tecnicas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- selo de mão: dois traços cruzados num círculo -->
+    <circle cx="12" cy="12" r="9"/><path d="M12 3v18M7 7l10 10M7 17l10-10"/>
+  </symbol>
+  <symbol id="i-diario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M5 17a2 2 0 0 1 2-2h12M9 7h6M9 10h4"/>
+  </symbol>
+  <symbol id="i-referencia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/>
+    <path d="M12 6v14"/>
+  </symbol>
+
+  <!-- ===== Ações ===== -->
+  <symbol id="i-dado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- d20 -->
+    <path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 2v5M3 7l4.5 8L12 7l4.5 8L21 7M7.5 15h9M12 22l-4.5-7M12 22l4.5-7"/>
+  </symbol>
+  <symbol id="i-nova" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-duplicar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+  </symbol>
+  <symbol id="i-excluir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/>
+  </symbol>
+  <symbol id="i-exportar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-importar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></symbol>
+  <symbol id="i-imprimir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>
+  </symbol>
+
+  <!-- ===== Retrato padrão: silhueta ninja com bandana (cor da placa vem da variável CSS cor-vila) ===== -->
+  <symbol id="i-silhueta" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="currentColor" stroke="none" style="opacity:.35" d="M10 64c0-13 9.8-22 22-22s22 9 22 22z"/>
+    <circle fill="currentColor" stroke="none" style="opacity:.35" cx="32" cy="26" r="13"/>
+    <path fill="currentColor" stroke="none" style="opacity:.55" d="M18 20h28v7H18z"/>
+    <path fill="currentColor" stroke="none" style="opacity:.55" d="M46 22l9-3-2 5 4 3-11-1z"/>
+    <rect x="25" y="20.5" width="14" height="6" rx="1.5" style="fill:var(--cor-vila, #9aa0ad)"/>
+    <path d="M28.5 23.5h7" style="fill:none;stroke:#0006;stroke-width:1.4;stroke-linecap:round"/>
+  </symbol>
+</svg>

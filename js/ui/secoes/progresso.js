@@ -1,4 +1,5 @@
 import { escapar } from '../html.js';
+import { icone } from '../icones.js';
 
 export const id = 'progresso';
 export const titulo = 'Progresso';
@@ -9,7 +10,7 @@ export function render(ficha, dados) {
     <div class="campo"><label for="missao-${r}">Rank ${r}</label>
       <input id="missao-${r}" type="number" min="0" data-bind="missoes.${r}"></div>`).join('');
   const elementos = dados.ELEMENTOS.map((e) => `
-    <label class="elemento"><input type="checkbox" data-bind="elementos.${e.id}"> ${escapar(e.nome)} (${escapar(e.japones)})</label>`).join('');
+    <label class="elemento elemento--${e.id}"><input type="checkbox" data-bind="elementos.${e.id}"> ${icone(e.id)}${escapar(e.nome)} (${escapar(e.japones)})</label>`).join('');
   return `
   <div class="secao">
     <section class="cartao"><h2>Missões completadas</h2><div class="missoes">${missoes}</div></section>
