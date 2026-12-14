@@ -1,7 +1,7 @@
 import { ROTULOS_ATRIBUTO, ROTULOS_TIPO_TECNICA, ATRIBUTOS } from '../../core/schema.js';
 import { clasDaVila } from '../../data/clas.js';
 import { escapar } from '../html.js';
-import { icone } from '../icones.js';
+import { icone, emblema } from '../icones.js';
 
 export const id = 'referencia';
 export const titulo = 'Referência';
@@ -47,7 +47,7 @@ function blocoClas(vila) {
       `<div><span class="etiqueta">${ROTULOS_TIPO_TECNICA[t.tipo]}</span> <strong>${escapar(t.nome)}</strong> (${escapar(t.rank)}) — ${escapar(t.custo || 'sem custo')}${t.dano ? `, dano ${escapar(t.dano)}` : ''}</div>`).join('');
     return [`<strong>${escapar(c.nome)}</strong>`, escapar(c.descricao), tecnicas || '—'];
   });
-  return `<details><summary>${escapar(vila.nome)} (${escapar(vila.apelido)}) — ${escapar(vila.pais)}</summary>
+  return `<details><summary>${emblema(vila, { classe: 'emblema--lista' })}${escapar(vila.nome)} (${escapar(vila.apelido)}) — ${escapar(vila.pais)}</summary>
     <p class="ajuda">${escapar(vila.descricao)}${vila.populacao ? ` População: ${fmtPopulacao(vila.populacao)}.` : ''}</p>${tabela(['Clã', 'Habilidades', 'Técnicas iniciais'], linhas)}</details>`;
 }
 

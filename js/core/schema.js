@@ -9,6 +9,14 @@ export const ROTULOS_ATRIBUTO = {
 export const ROTULOS_RECURSO = { vida: 'Vida', chakra: 'Chakra', estamina: 'Estamina' };
 export const ROTULOS_TIPO_TECNICA = { ninjutsu: 'Ninjutsu', taijutsu: 'Taijutsu', genjutsu: 'Genjutsu', arma: 'Arma' };
 
+export const RETRATO_MAX_CARACTERES = 200_000;
+
+/** Só aceita data URL de imagem raster em base64, com tamanho limitado (vai para o localStorage). */
+export function retratoValido(valor) {
+  return typeof valor === 'string' && valor.length <= RETRATO_MAX_CARACTERES
+    && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(valor);
+}
+
 export function gerarId(prefixo = 'f') {
   const aleatorio = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
   return `${prefixo}_${aleatorio}`;
@@ -27,6 +35,7 @@ function fichaPadrao() {
     perfil: {
       kekkeiGenkai: '', altura: '', idade: '', dataNascimento: '', cla: '', cargo: '',
       vilaOrigem: '', vilaAtual: '', moradia: '', salario: '', historia: '',
+      retrato: '', // data URL de imagem (WebP 256×256) ou vazio
     },
     atributos: Object.fromEntries(ATRIBUTOS.map((a) => [a, 1])),
     recursos: {
@@ -114,6 +123,7 @@ function sanear(ficha) {
   for (const k of Object.keys(ficha.missoes)) ficha.missoes[k] = Math.max(0, numeroOu(ficha.missoes[k], 0));
   ficha.inventario.ryous = Math.max(0, numeroOu(ficha.inventario.ryous, 0));
   ficha.estados = ficha.estados.filter((e) => typeof e === 'string');
+  if (!retratoValido(ficha.perfil.retrato)) ficha.perfil.retrato = '';
   ficha.tecnicas = ficha.tecnicas
     .filter((t) => t && typeof t === 'object')
     .map((t) => {

@@ -2,7 +2,7 @@ import { ATRIBUTOS, RECURSOS, ROTULOS_ATRIBUTO, ROTULOS_RECURSO } from '../../co
 import { aplicarClasse, limitar, normalizarRecursos } from '../../core/rules.js';
 import { rolarTeste } from '../../core/dice.js';
 import { escapar, opcoes } from '../html.js';
-import { icone } from '../icones.js';
+import { icone, emblema, retrato, vilaDoPersonagem } from '../icones.js';
 
 export const id = 'ficha';
 export const titulo = 'Ficha';
@@ -41,9 +41,14 @@ export function render(ficha, dados) {
       <span>${icone(e.id, { classe: 'estado__ico' })}${escapar(e.nome)}<small>${escapar(e.efeito)}</small></span>
     </label>`).join('');
 
+  const vila = vilaDoPersonagem(ficha);
   return `
   <div class="secao">
-    <section class="cartao">
+    <section class="cartao identidade">
+      <div class="identidade__visual">
+        ${retrato(ficha.perfil.retrato, vila, { classe: 'retrato--ficha' })}
+        ${emblema(vila, { classe: 'emblema--ficha' })}
+      </div>
       <div class="grade">
         <div class="campo campo--largo"><label for="nome">Nome</label><input id="nome" data-bind="nome" placeholder="Nome do ninja" value="${escapar(ficha.nome)}"></div>
         <div class="campo"><label for="nivel">Nível</label><input id="nivel" type="number" min="1" data-bind="nivel"></div>

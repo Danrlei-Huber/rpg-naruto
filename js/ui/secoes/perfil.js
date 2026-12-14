@@ -2,6 +2,9 @@ import { ROTULOS_ATRIBUTO, ROTULOS_RECURSO, ROTULOS_TIPO_TECNICA } from '../../c
 import { aplicarBonusDoCla, adicionarTecnicasDoCla } from '../../core/rules.js';
 import { obterCla, clasDaVila } from '../../data/clas.js';
 import { escapar, opcoes } from '../html.js';
+import { emblema, retrato, vilaDoPersonagem } from '../icones.js';
+import { obterVila } from '../../data/vilas.js';
+import { processarRetrato } from '../retrato.js';
 
 export const id = 'perfil';
 export const titulo = 'Perfil';
@@ -46,8 +49,19 @@ function painelCla(cla) {
 
 export function render(ficha, dados) {
   const p = ficha.perfil;
+  const vila = vilaDoPersonagem(ficha);
   return `
   <div class="secao">
+    <section class="cartao retrato-cartao"><h2>Retrato</h2>
+      <div class="retrato-cartao__corpo">
+        ${retrato(p.retrato, vila, { classe: 'retrato--perfil' })}
+        <div class="retrato-cartao__acoes">
+          <p class="ajuda">A imagem é cortada em quadrado e reduzida para 256×256. Ela vai junto ao exportar a ficha.</p>
+          <label class="botao-arquivo"><input type="file" accept="image/*" data-acao="enviar-retrato" class="visualmente-oculto">Escolher imagem</label>
+          ${p.retrato ? '<button type="button" class="perigo" data-acao="remover-retrato">Remover retrato</button>' : ''}
+        </div>
+      </div>
+    </section>
     <section class="cartao"><h2>Perfil do personagem</h2>
       <div class="grade">
         ${campo('Kekkei Genkai', 'perfil.kekkeiGenkai')}
@@ -58,9 +72,9 @@ export function render(ficha, dados) {
         ${campo('Moradia', 'perfil.moradia')}
         ${campo('Salário', 'perfil.salario')}
         <div class="campo"><label for="perfil-vilaOrigem">Vila de origem</label>
-          <select id="perfil-vilaOrigem" data-bind="perfil.vilaOrigem">${opcoes(dados.VILAS, p.vilaOrigem, { vazio: '— escolha —' })}</select></div>
+          <div class="campo--com-emblema"><select id="perfil-vilaOrigem" data-bind="perfil.vilaOrigem">${opcoes(dados.VILAS, p.vilaOrigem, { vazio: '— escolha —' })}</select>${emblema(obterVila(p.vilaOrigem), { classe: 'emblema--campo' })}</div></div>
         <div class="campo"><label for="perfil-vilaAtual">Vila atual</label>
-          <select id="perfil-vilaAtual" data-bind="perfil.vilaAtual">${opcoes(dados.VILAS, p.vilaAtual, { vazio: '— escolha —' })}</select></div>
+          <div class="campo--com-emblema"><select id="perfil-vilaAtual" data-bind="perfil.vilaAtual">${opcoes(dados.VILAS, p.vilaAtual, { vazio: '— escolha —' })}</select>${emblema(obterVila(p.vilaAtual), { classe: 'emblema--campo' })}</div></div>
         <div class="campo"><label for="perfil-cla">Clã</label>${selectClas(dados, p.cla)}</div>
         <div class="campo campo--largo"><label for="perfil-historia">História</label>
           <textarea id="perfil-historia" data-bind="perfil.historia"></textarea></div>
@@ -72,12 +86,18 @@ export function render(ficha, dados) {
 
 export function montar(root, ctx) {
   root.addEventListener('change', (e) => {
-    if (e.target.matches('[data-bind="perfil.cla"]')) ctx.rerender();
+    if (e.target.matches('[data-bind="perfil.cla"], [data-bind="perfil.vilaOrigem"], [data-bind="perfil.vilaAtual"]')) ctx.rerender();
+    if (e.target.matches('[data-acao="enviar-retrato"]')) enviarRetrato(e.target, ctx);
   });
   root.addEventListener('click', async (e) => {
     const botao = e.target.closest('[data-acao]');
     if (!botao) return;
     const ficha = ctx.obterFicha();
+    if (botao.dataset.acao === 'remover-retrato') {
+      const ok = await ctx.confirmar('Remover o retrato desta ficha?', { titulo: 'Remover retrato', rotuloOk: 'Remover', perigo: true });
+      if (ok) ctx.substituirFicha({ ...ficha, perfil: { ...ficha.perfil, retrato: '' } });
+      return;
+    }
     const cla = obterCla(ficha.perfil.cla);
     if (!cla) return;
     if (botao.dataset.acao === 'aplicar-bonus-cla') {
@@ -92,4 +112,16 @@ export function montar(root, ctx) {
       await ctx.avisar('Técnicas adicionadas', `${cla.tecnicas.length} técnica(s) do clã ${cla.nome} foram adicionadas à aba Técnicas.`);
     }
   });
+}
+
+async function enviarRetrato(input, ctx) {
+  const arquivo = input.files?.[0];
+  if (!arquivo) return;
+  try {
+    const url = await processarRetrato(arquivo);
+    const ficha = ctx.obterFicha();
+    ctx.substituirFicha({ ...ficha, perfil: { ...ficha.perfil, retrato: url } });
+  } catch (erro) {
+    await ctx.avisar('Não foi possível usar a imagem', erro.message);
+  }
 }

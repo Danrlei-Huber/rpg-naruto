@@ -15,3 +15,7 @@ textarea { min-height: 0; }
 .grade--2 { grid-template-columns: 1fr 1fr; }
 .ico { color: #000 !important; }
 .cabecalho { background-image: none; }
+.retrato-cartao, .emblema--campo { display: none !important; }
+.identidade { grid-template-columns: auto 1fr; }
+.identidade__visual, .retrato--ficha { width: 22mm; height: 22mm; }
+.emblema { width: 9mm; height: 9mm; filter: grayscale(1); }

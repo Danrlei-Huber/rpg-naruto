@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Emblemas originais das vilas (não reproduzem os símbolos oficiais do anime).
+       Medalhão 64x64: fundo na cor da vila (variável CSS cor-vila), motivo em traço escuro.
+       Uso: <svg class="emblema" style="--cor-vila:#hex"><use href="./assets/emblemas.svg#e-konoha"/></svg> -->
+
+  <symbol id="e-konoha" viewBox="0 0 64 64"><!-- País do Fogo: chama tripla -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #e8742c)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 48c-7 0-11-4.5-11-10 0-6 6-8.5 6-16 4 2.5 6 6 6 9 1.5-2 2.5-4 2.5-7 5 3.5 7.5 8.5 7.5 14 0 5.5-4 10-11 10z"/>
+      <path d="M32 48c-2.8 0-5-2-5-4.6 0-3 5-5.5 5-8.4 2.5 2 5 4.8 5 8.4 0 2.6-2.2 4.6-5 4.6z"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-suna" viewBox="0 0 64 64"><!-- País do Vento: sol sobre dunas -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #d6a85a)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="32" cy="24" r="6"/>
+      <path d="M32 13v-2M41 17l1.5-1.5M23 17l-1.5-1.5M44 24h2M18 24h2"/>
+      <path d="M12 40c6-5 12-5 18 0s12 5 22 0"/>
+      <path d="M16 48c5-3.5 10-3.5 16 0s11 3.5 16 0"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-kumo" viewBox="0 0 64 64"><!-- País do Raio: nuvem cortada por raio -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #e3c33a)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 34a7 7 0 0 1 1.5-13.8A9 9 0 0 1 39 19a7.5 7.5 0 0 1 6 15z"/>
+      <path d="M34 30l-6 10h6l-3 9 9-12h-6l3-7"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-iwa" viewBox="0 0 64 64"><!-- País da Terra: picos e estratos -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #9a7a5a)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 44l12-22 7 11 5-8 16 19z"/>
+      <path d="M20 37h8M34 38h10M24 22l3 6"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-kiri" viewBox="0 0 64 64"><!-- País da Água: ondas sob névoa -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #5aa3c8)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 20h20M24 26h22"/>
+      <path d="M13 36c3.5-3.5 7-3.5 10 0s6.5 3.5 10 0 6.5-3.5 10 0 6.5 3.5 8 1.5"/>
+      <path d="M15 45c3.5-3.5 7-3.5 10 0s6.5 3.5 10 0 6.5-3.5 10 0"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-janguru" viewBox="0 0 64 64"><!-- País da Selva: folhas abertas em leque -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #4fa36b)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 50V30"/>
+      <path d="M32 30c0-8 0-12 0-16 5 4 5 12 0 16z"/>
+      <path d="M32 32c-6-5-10-6-15-5 2 6 9 8 15 5z"/>
+      <path d="M32 32c6-5 10-6 15-5-2 6-9 8-15 5z"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-tani" viewBox="0 0 64 64"><!-- País dos Rios: rio serpenteando entre margens -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #3f8f9a)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 12c-6 6 10 10 4 18s-10 12-2 22"/>
+      <path d="M38 12c-6 6 10 10 4 18s-10 12-2 22"/>
+      <path d="M13 22l5 2M46 42l5 2"/>
+    </g>
+  </symbol>
+
+  <symbol id="e-ame" viewBox="0 0 64 64"><!-- País da Chuva: chuva oblíqua sob nuvem baixa -->
+    <circle cx="32" cy="32" r="29" style="fill:var(--cor-vila, #7f8aa3)" stroke="#0006" stroke-width="2"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#0004" stroke-width="1.5"/>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 26h36M18 20h28"/>
+      <path d="M22 33l-3 7M32 33l-3 7M42 33l-3 7M27 43l-3 7M37 43l-3 7"/>
+    </g>
+  </symbol>
+</svg>
