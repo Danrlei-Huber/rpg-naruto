@@ -1,5 +1,5 @@
 /* Abas */
-.abas { display: flex; gap: var(--espaco-1); overflow-x: auto; padding: var(--espaco-2) var(--espaco-4) 0;
+.abas { display: flex; gap: var(--espaco-1); overflow-x: auto; overflow-y: hidden; padding: var(--espaco-2) var(--espaco-4) 0;
   background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
 .aba { display: inline-flex; align-items: center; gap: var(--espaco-2); flex: 0 0 auto; padding: var(--espaco-2) var(--espaco-4); border: 1px solid transparent; border-bottom: none;
   border-radius: var(--raio) var(--raio) 0 0; background: transparent; color: var(--cor-texto-fraco); cursor: pointer; }
@@ -115,6 +115,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 /* Identidade: retrato e emblema */
 .identidade { display: grid; gap: var(--espaco-4); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .identidade { grid-template-columns: auto 1fr; align-items: start; } }
+.identidade > .ajuda { grid-column: 1 / -1; }
 .identidade__visual { position: relative; width: 112px; height: 112px; }
 .retrato { display: block; border-radius: 50%; border: 2px solid var(--cor-borda); background: var(--cor-superficie-2);
   object-fit: cover; color: var(--cor-texto-fraco); }
