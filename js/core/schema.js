@@ -115,7 +115,7 @@ function limitarNum(n, min, max) {
 // Garante os tipos que a interface e as regras assumem (números onde há aritmética, ids como texto).
 function sanear(ficha) {
   const padrao = fichaPadrao();
-  for (const a of ATRIBUTOS) ficha.atributos[a] = limitarNum(numeroOu(ficha.atributos[a], padrao.atributos[a]), 0, 20);
+  for (const a of ATRIBUTOS) ficha.atributos[a] = Math.max(0, numeroOu(ficha.atributos[a], padrao.atributos[a]));
   for (const r of RECURSOS) {
     const rec = ficha.recursos[r];
     rec.max = Math.max(0, numeroOu(rec.max, padrao.recursos[r].max));

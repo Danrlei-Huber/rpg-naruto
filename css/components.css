@@ -188,12 +188,11 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .ajuda { color: var(--cor-texto-fraco); font-size: .85rem; margin: 0; }
 
 /* Atributos */
-.atributo { display: grid; grid-template-columns: 1fr 64px auto auto; align-items: center; gap: var(--espaco-2);
+.atributo { display: grid; grid-template-columns: 1fr 64px auto; align-items: center; gap: var(--espaco-2);
   padding: var(--espaco-2) 0; border-bottom: 1px solid var(--cor-borda); }
 .atributo:last-child { border-bottom: none; }
 .atributo__nome { font-weight: 600; display: flex; align-items: center; gap: var(--espaco-2); color: var(--cor-texto); }
 .atributo__nome .ico { color: var(--cor-destaque); }
-.atributo__max { color: var(--cor-texto-fraco); }
 .atributo input { text-align: center; }
 
 /* Recursos */

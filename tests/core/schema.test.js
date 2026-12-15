@@ -121,7 +121,7 @@ test('migrar coage campos numéricos vindos como texto ou lixo', () => {
   });
   assert.equal(f.atributos.ninjutsu, 1);
   assert.equal(f.atributos.taijutsu, 7);
-  assert.equal(f.atributos.vigor, 20);
+  assert.equal(f.atributos.vigor, 99);
   assert.deepEqual(f.recursos.chakra, { atual: 3, max: 3 });
   assert.deepEqual(f.recursos.vida, { atual: 5, max: 5 });
   assert.equal(f.nivel, 2);

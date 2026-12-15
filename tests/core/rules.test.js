@@ -45,12 +45,12 @@ test('aplicarClasse lança para classe desconhecida', () => {
   assert.throws(() => aplicarClasse(novaFicha(), 'ninja-lendario'), /Classe desconhecida/);
 });
 
-test('aplicarBonusDoCla soma atributos (máx. 20) e recursos em max e atual', () => {
+test('aplicarBonusDoCla soma atributos (sem teto) e recursos em max e atual', () => {
   const base = novaFicha();
   base.atributos.vigor = 19;
   base.recursos.chakra = { atual: 2, max: 3 };
   const f = aplicarBonusDoCla(base, 'senju');
-  assert.equal(f.atributos.vigor, 20);
+  assert.equal(f.atributos.vigor, 21);
   assert.equal(f.atributos.ninjutsu, 3);
   assert.equal(f.atributos.taijutsu, 3);
   assert.deepEqual(f.recursos.chakra, { atual: 12, max: 13 });

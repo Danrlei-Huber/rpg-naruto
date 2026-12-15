@@ -3,8 +3,6 @@ import { obterClasse } from '../data/classes.js';
 import { obterCla } from '../data/clas.js';
 import { novaTecnica, ATRIBUTOS, RECURSOS } from './schema.js';
 
-export const ATRIBUTO_MAX = 20;
-
 export function limitar(valor, min, max) {
   return Math.min(max, Math.max(min, valor));
 }
@@ -48,7 +46,7 @@ export function aplicarBonusDoCla(ficha, claId) {
   const bonus = obterCla(claId)?.bonus;
   if (!bonus) return f;
   for (const [a, v] of Object.entries(bonus.atributos ?? {})) {
-    f.atributos[a] = limitar(f.atributos[a] + v, 0, ATRIBUTO_MAX);
+    f.atributos[a] = Math.max(0, f.atributos[a] + v);
   }
   for (const [r, v] of Object.entries(bonus.recursos ?? {})) {
     f.recursos[r].max += v;

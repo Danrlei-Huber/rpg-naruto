@@ -23,8 +23,7 @@ export function render(ficha, dados) {
   const atributos = ATRIBUTOS.map((a) => `
     <div class="atributo">
       <label class="atributo__nome" for="atr-${a}">${icone(a)}${ROTULOS_ATRIBUTO[a]}</label>
-      <input id="atr-${a}" type="number" data-bind="atributos.${a}" min="0" max="20">
-      <span class="atributo__max">/20</span>
+      <input id="atr-${a}" type="number" data-bind="atributos.${a}" min="0">
       <button type="button" class="icone" title="Rolar d20 de ${ROTULOS_ATRIBUTO[a]}" aria-label="Rolar ${ROTULOS_ATRIBUTO[a]}"
         data-acao="rolar" data-atributo="${a}">${icone('dado')}</button>
     </div>`).join('');

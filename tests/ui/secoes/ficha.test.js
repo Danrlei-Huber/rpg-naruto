@@ -15,7 +15,8 @@ test('render tem campos ligados para nome, nível, classe, 7 atributos, 3 recurs
   assert.match(html, /data-bind="nivel"/);
   assert.match(html, /<select[^>]*data-bind="classe"/);
   for (const a of ['ninjutsu', 'taijutsu', 'genjutsu', 'selamentos', 'destreza', 'percepcao', 'vigor']) {
-    assert.match(html, new RegExp(`data-bind="atributos\\.${a}"[^>]*max="20"`), a);
+    assert.match(html, new RegExp(`data-bind="atributos\\.${a}"`), a);
+    assert.doesNotMatch(html, new RegExp(`data-bind="atributos\\.${a}"[^>]*max=`), a);
     assert.match(html, new RegExp(`data-acao="rolar" data-atributo="${a}"`), a);
   }
   for (const r of ['vida', 'chakra', 'estamina']) {
